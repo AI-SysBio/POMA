@@ -4,6 +4,7 @@
 [![PyTorch 2.1+](https://img.shields.io/badge/PyTorch-2.1%2B-ee4c2c.svg)](https://pytorch.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Companion: LogiCA](https://img.shields.io/badge/LogiCA-AI--SysBio%2FLogiCA-purple.svg)](https://github.com/AI-SysBio/LogiCA)
+[![Manuscript](https://img.shields.io/badge/Manuscript-PDF-red.svg)](manuscript/POMA_manuscript.pdf)
 
 Official code, data fetchers, and benchmarks for **Unified Discrete–Continuous Output Likelihoods for Biological Foundation Models**.
 
