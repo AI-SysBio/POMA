@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "poma"
+version = "0.1.0"
+description = "POMA & LogiCA-POMA: Unified Discrete–Continuous Output Likelihoods for Biological Foundation Models"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Aurelien Pelissier"}
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "torch>=2.1",
+    "transformers>=4.40",
+    "rdkit",
+    "selfies>=2.1",
+    "pyyaml>=6.0",
+    "openpyxl>=3.1",
+    "huggingface_hub>=0.20",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+antibody = [
+    "ablang2",
+]
+logica = [
+    "logica-bio @ git+https://github.com/AI-SysBio/LogiCA.git",
+]
+abrank = [
+    "abrank @ git+https://github.com/AI-SysBio/AbRank.git",
+    "kagglehub>=0.3.0",
+]
+dev = [
+    "pytest>=7.0",
+    "seaborn>=0.12",
+]
+all = [
+    "ablang2",
+    "kagglehub>=0.3.0",
+    "pytest>=7.0",
+    "seaborn>=0.12",
+]
+
+[project.urls]
+Homepage = "https://github.com/AI-SysBio/POMA"
+Repository = "https://github.com/AI-SysBio/POMA"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

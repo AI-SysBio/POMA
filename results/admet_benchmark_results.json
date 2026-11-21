@@ -1,0 +1,2871 @@
+{
+  "models": {
+    "tdc_morgan_gbdt": {
+      "endpoints": {
+        "caco2_wang": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.2936853244295318,
+          "std": 0.0262335497099443
+        },
+        "hia_hou": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.9632921810699588,
+          "std": 0.007518147981346009
+        },
+        "pgp_broccatelli": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.9314182884564117,
+          "std": 0.0044528245044788035
+        },
+        "bioavailability_ma": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.7131360159627536,
+          "std": 0.02299566255701613
+        },
+        "lipophilicity_astrazeneca": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.5982834428103658,
+          "std": 0.0057121766107946954
+        },
+        "solubility_aqsoldb": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.840669502581893,
+          "std": 0.014251195417531391
+        },
+        "bbb_martins": {
+          "metric": "roc-auc",
+          "category": "Distribution",
+          "mean": 0.8923624140087554,
+          "std": 0.008691316027424942
+        },
+        "ppbr_az": {
+          "metric": "mae",
+          "category": "Distribution",
+          "mean": 7.8246245161947,
+          "std": 0.11534486063828422
+        },
+        "vdss_lombardo": {
+          "metric": "spearman",
+          "category": "Distribution",
+          "mean": 0.6829546560100825,
+          "std": 0.009290102580862594
+        },
+        "cyp2c9_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7505833757292757,
+          "std": 0.0034047747691550805
+        },
+        "cyp2d6_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.6674730044212867,
+          "std": 0.004317239747860406
+        },
+        "cyp3a4_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.863087460404361,
+          "std": 0.002431795514084636
+        },
+        "cyp2c9_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.327101842705236,
+          "std": 0.021420017048414758
+        },
+        "cyp2d6_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.5786726729499267,
+          "std": 0.014272616861368232
+        },
+        "cyp3a4_substrate_carbonmangels": {
+          "metric": "roc-auc",
+          "category": "Metabolism",
+          "mean": 0.6310352622061484,
+          "std": 0.017641185043418797
+        },
+        "half_life_obach": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.5391745002703643,
+          "std": 0.02929080443711041
+        },
+        "clearance_hepatocyte_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.3879595378683528,
+          "std": 0.035854547743335866
+        },
+        "clearance_microsome_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.5411531939414482,
+          "std": 0.029122085007570506
+        },
+        "ld50_zhu": {
+          "metric": "mae",
+          "category": "Toxicity",
+          "mean": 0.6524286750129356,
+          "std": 0.010040212202738227
+        },
+        "herg": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8068630338733431,
+          "std": 0.030601206723828885
+        },
+        "ames": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8232818343809356,
+          "std": 0.007418697262977641
+        },
+        "dili": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.9282608695652174,
+          "std": 0.01144395400094755
+        }
+      },
+      "calibration": {},
+      "posthoc_conformal": {},
+      "category_avg_rank": {
+        "Absorption": 4.5,
+        "Distribution": 3.0,
+        "Metabolism": 6.5,
+        "Excretion": 7.0,
+        "Toxicity": 3.0
+      },
+      "overall_avg_rank": 4.909090909090909,
+      "overall_se_rank": 1.040123808208903
+    },
+    "deep_ensemble_5x": {
+      "endpoints": {
+        "caco2_wang": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.3788453493092059,
+          "std": 0.03641291049496243
+        },
+        "hia_hou": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.9836213991769547,
+          "std": 0.0071486586833279155
+        },
+        "pgp_broccatelli": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.8971474273527059,
+          "std": 0.0032654965341486447
+        },
+        "bioavailability_ma": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.7551712670435651,
+          "std": 0.007008681009548103
+        },
+        "lipophilicity_astrazeneca": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.7214573572821529,
+          "std": 0.005412050307228165
+        },
+        "solubility_aqsoldb": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 1.0625031133908966,
+          "std": 0.02456454561730434
+        },
+        "bbb_martins": {
+          "metric": "roc-auc",
+          "category": "Distribution",
+          "mean": 0.8735303314571606,
+          "std": 0.005731300866833775
+        },
+        "ppbr_az": {
+          "metric": "mae",
+          "category": "Distribution",
+          "mean": 8.130897645317514,
+          "std": 0.11113103716115166
+        },
+        "vdss_lombardo": {
+          "metric": "spearman",
+          "category": "Distribution",
+          "mean": 0.608133000945428,
+          "std": 0.0087238016745088
+        },
+        "cyp2c9_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7026060399550322,
+          "std": 0.0023904840408613243
+        },
+        "cyp2d6_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.6060480576891077,
+          "std": 0.009195457446112618
+        },
+        "cyp3a4_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7871858422499253,
+          "std": 0.0032877901044765265
+        },
+        "cyp2c9_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.4691738000652078,
+          "std": 0.02277298807733522
+        },
+        "cyp2d6_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7087216736174747,
+          "std": 0.013331804035652293
+        },
+        "cyp3a4_substrate_carbonmangels": {
+          "metric": "roc-auc",
+          "category": "Metabolism",
+          "mean": 0.7372965641952984,
+          "std": 0.015402185612076609
+        },
+        "half_life_obach": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.39986561008785443,
+          "std": 0.016947866816963426
+        },
+        "clearance_hepatocyte_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.47282306103872784,
+          "std": 0.011368472785860973
+        },
+        "clearance_microsome_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.5798751671551112,
+          "std": 0.009360306441481024
+        },
+        "ld50_zhu": {
+          "metric": "mae",
+          "category": "Toxicity",
+          "mean": 0.72368315138937,
+          "std": 0.014523776935141909
+        },
+        "herg": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8572901325478647,
+          "std": 0.017328001322648064
+        },
+        "ames": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.7778307779670642,
+          "std": 0.0024378360449079004
+        },
+        "dili": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8848695652173912,
+          "std": 0.005292217062505371
+        }
+      },
+      "calibration": {
+        "nll": 1.1396380422727153,
+        "crps": 0.4318830199881814,
+        "coverage_95": 0.9386407286243266,
+        "winkler_95": 3.7597982488668618,
+        "calibration_error": 0.04774404742839744,
+        "selective_mae_50": 0.5417325819507934,
+        "selective_mae_80": 0.5773508042749452,
+        "selective_rmse_80": 0.7353399547560233,
+        "error_uncertainty_spearman": 0.17615456745067987
+      },
+      "posthoc_conformal": {},
+      "category_avg_rank": {
+        "Absorption": 5.166666666666667,
+        "Distribution": 6.333333333333333,
+        "Metabolism": 7.0,
+        "Excretion": 5.666666666666667,
+        "Toxicity": 5.0
+      },
+      "overall_avg_rank": 5.863636363636363,
+      "overall_se_rank": 0.5784568759550102
+    },
+    "regression_head": {
+      "endpoints": {
+        "caco2_wang": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.37290934898661054,
+          "std": 0.017980570626223595
+        },
+        "hia_hou": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.9756378600823045,
+          "std": 0.005194974103064861
+        },
+        "pgp_broccatelli": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.8939749400159958,
+          "std": 0.0105611391843647
+        },
+        "bioavailability_ma": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.7532424343199201,
+          "std": 0.02326475880597636
+        },
+        "lipophilicity_astrazeneca": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.6618779278414058,
+          "std": 0.007565775357438649
+        },
+        "solubility_aqsoldb": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 1.0674527647315135,
+          "std": 0.014279142556445296
+        },
+        "bbb_martins": {
+          "metric": "roc-auc",
+          "category": "Distribution",
+          "mean": 0.8857801751094433,
+          "std": 0.0058095012333095
+        },
+        "ppbr_az": {
+          "metric": "mae",
+          "category": "Distribution",
+          "mean": 8.24600283442983,
+          "std": 0.1287342255644715
+        },
+        "vdss_lombardo": {
+          "metric": "spearman",
+          "category": "Distribution",
+          "mean": 0.5535085016832265,
+          "std": 0.018914604364407128
+        },
+        "cyp2c9_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7067127408436087,
+          "std": 0.002289397102201138
+        },
+        "cyp2d6_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.5858129417876562,
+          "std": 0.006953261242287028
+        },
+        "cyp3a4_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7889522241445677,
+          "std": 0.008785281518050737
+        },
+        "cyp2c9_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.4783405201376235,
+          "std": 0.04210203772185876
+        },
+        "cyp2d6_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7016712597177912,
+          "std": 0.024646763953065767
+        },
+        "cyp3a4_substrate_carbonmangels": {
+          "metric": "roc-auc",
+          "category": "Metabolism",
+          "mean": 0.7417269439421338,
+          "std": 0.019329560457957043
+        },
+        "half_life_obach": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.4398564882382797,
+          "std": 0.030794896038197437
+        },
+        "clearance_hepatocyte_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.4670645169779262,
+          "std": 0.026332962318652592
+        },
+        "clearance_microsome_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.6129148936031175,
+          "std": 0.018181382943179832
+        },
+        "ld50_zhu": {
+          "metric": "mae",
+          "category": "Toxicity",
+          "mean": 0.7193192281215042,
+          "std": 0.00821656302024837
+        },
+        "herg": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8202356406480117,
+          "std": 0.03828498866590247
+        },
+        "ames": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.7836211791889404,
+          "std": 0.014261800227448084
+        },
+        "dili": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8675652173913043,
+          "std": 0.00954781024786838
+        }
+      },
+      "calibration": {},
+      "posthoc_conformal": {},
+      "category_avg_rank": {
+        "Absorption": 5.5,
+        "Distribution": 8.333333333333334,
+        "Metabolism": 6.0,
+        "Excretion": 3.6666666666666665,
+        "Toxicity": 5.75
+      },
+      "overall_avg_rank": 5.818181818181818,
+      "overall_se_rank": 0.5123427375077145
+    },
+    "gaussian_head_only": {
+      "endpoints": {
+        "caco2_wang": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.3779007530807051,
+          "std": 0.021812857375772005
+        },
+        "hia_hou": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.980164609053498,
+          "std": 0.004629583904666741
+        },
+        "pgp_broccatelli": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.8836843508397761,
+          "std": 0.012282463472986716
+        },
+        "bioavailability_ma": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.7530428999002328,
+          "std": 0.02676919480774028
+        },
+        "lipophilicity_astrazeneca": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.6695691381191315,
+          "std": 0.008214360810820028
+        },
+        "solubility_aqsoldb": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 1.058591718357617,
+          "std": 0.018339598668842938
+        },
+        "bbb_martins": {
+          "metric": "roc-auc",
+          "category": "Distribution",
+          "mean": 0.8787210756722953,
+          "std": 0.006995900863682025
+        },
+        "ppbr_az": {
+          "metric": "mae",
+          "category": "Distribution",
+          "mean": 8.109637098278395,
+          "std": 0.16859439994005262
+        },
+        "vdss_lombardo": {
+          "metric": "spearman",
+          "category": "Distribution",
+          "mean": 0.5715210684372748,
+          "std": 0.020071711968246527
+        },
+        "cyp2c9_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7058180681797908,
+          "std": 0.0015427694202316852
+        },
+        "cyp2d6_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.5892221593113602,
+          "std": 0.01004830425904674
+        },
+        "cyp3a4_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7915785609816897,
+          "std": 0.006831713436651366
+        },
+        "cyp2c9_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.4886400663621961,
+          "std": 0.022139264767181005
+        },
+        "cyp2d6_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7046412219529063,
+          "std": 0.03614829114657141
+        },
+        "cyp3a4_substrate_carbonmangels": {
+          "metric": "roc-auc",
+          "category": "Metabolism",
+          "mean": 0.7390596745027125,
+          "std": 0.01564391274346882
+        },
+        "half_life_obach": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.4189712789539139,
+          "std": 0.026940394946343486
+        },
+        "clearance_hepatocyte_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.470580904179456,
+          "std": 0.021315693890352823
+        },
+        "clearance_microsome_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.5881685319656647,
+          "std": 0.016398287437631297
+        },
+        "ld50_zhu": {
+          "metric": "mae",
+          "category": "Toxicity",
+          "mean": 0.7185440694203783,
+          "std": 0.004682725646293547
+        },
+        "herg": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8006185567010309,
+          "std": 0.03431060542190622
+        },
+        "ames": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.7823556364918052,
+          "std": 0.008747785727008572
+        },
+        "dili": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8485217391304349,
+          "std": 0.024131962348828823
+        }
+      },
+      "calibration": {
+        "nll": 1.1716051108670453,
+        "crps": 0.4360000005886807,
+        "coverage_95": 0.9422307216760973,
+        "winkler_95": 4.084148724066065,
+        "calibration_error": 0.04151962630600852,
+        "selective_mae_50": 0.5416146538962485,
+        "selective_mae_80": 0.575376963364244,
+        "selective_rmse_80": 0.7506668055612497,
+        "error_uncertainty_spearman": 0.1664200459303692,
+        "raw_space_nll": 2.3553489358479376,
+        "intrinsic_nll": 1.575263718150355
+      },
+      "posthoc_conformal": {
+        "nll": 1.1716051108670453,
+        "crps": 0.4360000005886807,
+        "coverage_95": 0.9422307216760973,
+        "winkler_95": 4.084148724066065,
+        "calibration_error": 0.04151962630600852,
+        "selective_mae_50": 0.5416146538962485,
+        "selective_mae_80": 0.575376963364244,
+        "selective_rmse_80": 0.7506668055612497,
+        "error_uncertainty_spearman": 0.1664200459303692,
+        "raw_space_nll": 2.3553489358479376,
+        "intrinsic_nll": 1.575263718150355,
+        "conformal_coverage_95": 0.9557854365780684,
+        "conformal_width_95": 3.6655641663016962
+      },
+      "category_avg_rank": {
+        "Absorption": 6.5,
+        "Distribution": 6.333333333333333,
+        "Metabolism": 5.333333333333333,
+        "Excretion": 5.666666666666667,
+        "Toxicity": 7.0
+      },
+      "overall_avg_rank": 6.136363636363637,
+      "overall_se_rank": 0.5023557256452321
+    },
+    "mse_language": {
+      "endpoints": {
+        "caco2_wang": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.38197375189286104,
+          "std": 0.012438713913378842
+        },
+        "hia_hou": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.9802469135802468,
+          "std": 0.005923639247883652
+        },
+        "pgp_broccatelli": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.8888962943215143,
+          "std": 0.007742410090232651
+        },
+        "bioavailability_ma": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.7554373129364816,
+          "std": 0.015445275925364795
+        },
+        "lipophilicity_astrazeneca": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.6692619623035614,
+          "std": 0.007009403286963931
+        },
+        "solubility_aqsoldb": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 1.054975307937522,
+          "std": 0.009726329296465035
+        },
+        "bbb_martins": {
+          "metric": "roc-auc",
+          "category": "Distribution",
+          "mean": 0.8833567854909317,
+          "std": 0.006700708217305569
+        },
+        "ppbr_az": {
+          "metric": "mae",
+          "category": "Distribution",
+          "mean": 8.18325524230224,
+          "std": 0.23590941500186904
+        },
+        "vdss_lombardo": {
+          "metric": "spearman",
+          "category": "Distribution",
+          "mean": 0.5562856080068478,
+          "std": 0.01677342112230084
+        },
+        "cyp2c9_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7045827927619277,
+          "std": 0.003838581179579606
+        },
+        "cyp2d6_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.5739551681491777,
+          "std": 0.013642325862967897
+        },
+        "cyp3a4_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7934204327699744,
+          "std": 0.00423148640146781
+        },
+        "cyp2c9_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.49114240297221806,
+          "std": 0.046303161884500704
+        },
+        "cyp2d6_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.695019440270609,
+          "std": 0.03952092356568494
+        },
+        "cyp3a4_substrate_carbonmangels": {
+          "metric": "roc-auc",
+          "category": "Metabolism",
+          "mean": 0.7507685352622062,
+          "std": 0.017710097991524437
+        },
+        "half_life_obach": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.43202124202149345,
+          "std": 0.03205553175385015
+        },
+        "clearance_hepatocyte_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.4738026031965683,
+          "std": 0.027235322890594712
+        },
+        "clearance_microsome_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.6033520330324248,
+          "std": 0.01746891890313115
+        },
+        "ld50_zhu": {
+          "metric": "mae",
+          "category": "Toxicity",
+          "mean": 0.7245811456491822,
+          "std": 0.00984649492172171
+        },
+        "herg": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8003829160530191,
+          "std": 0.04075902111370864
+        },
+        "ames": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.7810333078775773,
+          "std": 0.010503215164923195
+        },
+        "dili": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8607826086956522,
+          "std": 0.032835040529569176
+        }
+      },
+      "calibration": {},
+      "posthoc_conformal": {},
+      "category_avg_rank": {
+        "Absorption": 5.666666666666667,
+        "Distribution": 8.0,
+        "Metabolism": 5.833333333333333,
+        "Excretion": 3.0,
+        "Toxicity": 8.5
+      },
+      "overall_avg_rank": 6.181818181818182,
+      "overall_se_rank": 0.6826113712355679
+    },
+    "numeric_text_llm": {
+      "endpoints": {
+        "caco2_wang": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.42910787738797385,
+          "std": 0.04195164283648253
+        },
+        "hia_hou": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.96559670781893,
+          "std": 0.008689268984506423
+        },
+        "pgp_broccatelli": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.8890362569981338,
+          "std": 0.015201155991945506
+        },
+        "bioavailability_ma": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.7402061855670103,
+          "std": 0.02306174439137414
+        },
+        "lipophilicity_astrazeneca": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.7580586212818909,
+          "std": 0.009214904231106725
+        },
+        "solubility_aqsoldb": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 1.2421759382513373,
+          "std": 0.06211052932817587
+        },
+        "bbb_martins": {
+          "metric": "roc-auc",
+          "category": "Distribution",
+          "mean": 0.864469981238274,
+          "std": 0.015434548936526172
+        },
+        "ppbr_az": {
+          "metric": "mae",
+          "category": "Distribution",
+          "mean": 8.79027363217502,
+          "std": 0.17066500410128882
+        },
+        "vdss_lombardo": {
+          "metric": "spearman",
+          "category": "Distribution",
+          "mean": 0.5711291066672155,
+          "std": 0.017188134857310855
+        },
+        "cyp2c9_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7101265664880895,
+          "std": 0.007457253466949775
+        },
+        "cyp2d6_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.5791107389445989,
+          "std": 0.009854391411625986
+        },
+        "cyp3a4_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7815994397752337,
+          "std": 0.005805575207890493
+        },
+        "cyp2c9_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.46626908429881453,
+          "std": 0.025092956555565427
+        },
+        "cyp2d6_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7010768942045085,
+          "std": 0.017790329049299922
+        },
+        "cyp3a4_substrate_carbonmangels": {
+          "metric": "roc-auc",
+          "category": "Metabolism",
+          "mean": 0.7360759493670885,
+          "std": 0.028353210776627155
+        },
+        "half_life_obach": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.32658347223684464,
+          "std": 0.049173387873561854
+        },
+        "clearance_hepatocyte_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.3757693757918018,
+          "std": 0.01624224431805223
+        },
+        "clearance_microsome_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.5654923585274185,
+          "std": 0.022363316542681193
+        },
+        "ld50_zhu": {
+          "metric": "mae",
+          "category": "Toxicity",
+          "mean": 0.7494093111554716,
+          "std": 0.00797813276389627
+        },
+        "herg": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8172312223858617,
+          "std": 0.025951915590616426
+        },
+        "ames": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.7736613209579197,
+          "std": 0.00711972145516017
+        },
+        "dili": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.837913043478261,
+          "std": 0.018762066060893874
+        }
+      },
+      "calibration": {
+        "nll": 1.2601753761832086,
+        "crps": 0.4626036690795852,
+        "coverage_95": 0.9205719651251586,
+        "winkler_95": 4.364197242597001,
+        "calibration_error": 0.04792755132238583,
+        "selective_mae_50": 0.5849060168651395,
+        "selective_mae_80": 0.6158243033827636,
+        "selective_rmse_80": 0.7892646866492496,
+        "error_uncertainty_spearman": 0.1665351828163731
+      },
+      "posthoc_conformal": {},
+      "category_avg_rank": {
+        "Absorption": 10.5,
+        "Distribution": 10.0,
+        "Metabolism": 8.666666666666666,
+        "Excretion": 11.333333333333334,
+        "Toxicity": 10.25
+      },
+      "overall_avg_rank": 10.0,
+      "overall_se_rank": 0.3663319999660611
+    },
+    "regress_dont_guess": {
+      "endpoints": {
+        "caco2_wang": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.4263303601209977,
+          "std": 0.017190715741810678
+        },
+        "hia_hou": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.9701234567901235,
+          "std": 0.009614493397654193
+        },
+        "pgp_broccatelli": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.8906091708877633,
+          "std": 0.022688673498757014
+        },
+        "bioavailability_ma": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.7422680412371134,
+          "std": 0.019072679579108427
+        },
+        "lipophilicity_astrazeneca": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.7332831955917196,
+          "std": 0.009849776415790022
+        },
+        "solubility_aqsoldb": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 1.1938996833864315,
+          "std": 0.060715809826798736
+        },
+        "bbb_martins": {
+          "metric": "roc-auc",
+          "category": "Distribution",
+          "mean": 0.8723733583489682,
+          "std": 0.010907071584554942
+        },
+        "ppbr_az": {
+          "metric": "mae",
+          "category": "Distribution",
+          "mean": 8.683577847558764,
+          "std": 0.25504393236290634
+        },
+        "vdss_lombardo": {
+          "metric": "spearman",
+          "category": "Distribution",
+          "mean": 0.5656160656011251,
+          "std": 0.026806236585239986
+        },
+        "cyp2c9_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7127482574488562,
+          "std": 0.004005791851251691
+        },
+        "cyp2d6_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.5845909157151432,
+          "std": 0.009362036235279389
+        },
+        "cyp3a4_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7871154265880191,
+          "std": 0.005714261948633253
+        },
+        "cyp2c9_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.48601125498409037,
+          "std": 0.038980592930718906
+        },
+        "cyp2d6_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.6935629307142712,
+          "std": 0.013002521038854834
+        },
+        "cyp3a4_substrate_carbonmangels": {
+          "metric": "roc-auc",
+          "category": "Metabolism",
+          "mean": 0.7419077757685353,
+          "std": 0.01215699029000711
+        },
+        "half_life_obach": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.3557112512712438,
+          "std": 0.04011174441581031
+        },
+        "clearance_hepatocyte_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.3878792743982601,
+          "std": 0.024298361882631975
+        },
+        "clearance_microsome_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.5754492593107813,
+          "std": 0.01808883169158263
+        },
+        "ld50_zhu": {
+          "metric": "mae",
+          "category": "Toxicity",
+          "mean": 0.7423238111467063,
+          "std": 0.005593136040612574
+        },
+        "herg": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8287776141384388,
+          "std": 0.011326081902765458
+        },
+        "ames": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.7765998942607061,
+          "std": 0.012038666746611004
+        },
+        "dili": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8372173913043477,
+          "std": 0.025781692189883777
+        }
+      },
+      "calibration": {
+        "nll": 1.3664515993483741,
+        "crps": 0.4611225441324101,
+        "coverage_95": 0.8795346999908432,
+        "winkler_95": 4.780429316641181,
+        "calibration_error": 0.051280702850766316,
+        "selective_mae_50": 0.5772700957887202,
+        "selective_mae_80": 0.6086781767738426,
+        "selective_rmse_80": 0.7873243341101781,
+        "error_uncertainty_spearman": 0.17167564640608723
+      },
+      "posthoc_conformal": {},
+      "category_avg_rank": {
+        "Absorption": 8.5,
+        "Distribution": 9.333333333333334,
+        "Metabolism": 6.333333333333333,
+        "Excretion": 8.666666666666666,
+        "Toxicity": 8.75
+      },
+      "overall_avg_rank": 8.090909090909092,
+      "overall_se_rank": 0.4458033796261619
+    },
+    "llm_only": {
+      "endpoints": {
+        "caco2_wang": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.5746141240787191,
+          "std": 0.00206817968369128
+        },
+        "hia_hou": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "pgp_broccatelli": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "bioavailability_ma": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "lipophilicity_astrazeneca": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.9753519926898401,
+          "std": 0.0018118909104090596
+        },
+        "solubility_aqsoldb": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 1.961937191916471,
+          "std": 0.008971876561168358
+        },
+        "bbb_martins": {
+          "metric": "roc-auc",
+          "category": "Distribution",
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "ppbr_az": {
+          "metric": "mae",
+          "category": "Distribution",
+          "mean": 9.921430391044359,
+          "std": 0.0004784864875576992
+        },
+        "vdss_lombardo": {
+          "metric": "spearman",
+          "category": "Distribution",
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "cyp2c9_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.31831335262505167,
+          "std": 0.0
+        },
+        "cyp2d6_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.1686976389946687,
+          "std": 0.0
+        },
+        "cyp3a4_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.43858937981353874,
+          "std": 0.0
+        },
+        "cyp2c9_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.2814814814814815,
+          "std": 0.0
+        },
+        "cyp2d6_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.31851851851851853,
+          "std": 0.0
+        },
+        "cyp3a4_substrate_carbonmangels": {
+          "metric": "roc-auc",
+          "category": "Metabolism",
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "half_life_obach": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "clearance_hepatocyte_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "clearance_microsome_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ld50_zhu": {
+          "metric": "mae",
+          "category": "Toxicity",
+          "mean": 0.8362912611028392,
+          "std": 0.003206339710009938
+        },
+        "herg": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "ames": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "dili": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.5,
+          "std": 0.0
+        }
+      },
+      "calibration": {
+        "nll": 1.4076596800381302,
+        "crps": 0.5592090364193604,
+        "coverage_95": 0.9669614505916643,
+        "winkler_95": 4.442520607764,
+        "calibration_error": 0.06703218424444163,
+        "selective_mae_50": 0.8171051643568973,
+        "selective_mae_80": 0.8178229341887119,
+        "selective_rmse_80": 0.9880150009535392,
+        "error_uncertainty_spearman": 0.0,
+        "raw_space_nll": 2.5914035050190227,
+        "intrinsic_nll": 1.3952833241055242
+      },
+      "posthoc_conformal": {
+        "nll": 1.4076596800381302,
+        "crps": 0.5592090364193604,
+        "coverage_95": 0.9669614505916643,
+        "winkler_95": 4.442520607764,
+        "calibration_error": 0.06703218424444163,
+        "selective_mae_50": 0.8171051643568973,
+        "selective_mae_80": 0.8178229341887119,
+        "selective_rmse_80": 0.9880150009535392,
+        "error_uncertainty_spearman": 0.0,
+        "raw_space_nll": 2.5914035050190227,
+        "intrinsic_nll": 1.3952833241055242,
+        "conformal_coverage_95": 0.9719300397353307,
+        "conformal_width_95": 4.120045606874758
+      },
+      "category_avg_rank": {
+        "Absorption": 12.833333333333334,
+        "Distribution": 12.666666666666666,
+        "Metabolism": 13.0,
+        "Excretion": 13.0,
+        "Toxicity": 12.75
+      },
+      "overall_avg_rank": 12.863636363636363,
+      "overall_se_rank": 0.0748867700952649
+    },
+    "latent_contrastive": {
+      "endpoints": {
+        "caco2_wang": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.8221797423373192,
+          "std": 0.03947235989477007
+        },
+        "hia_hou": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.9753086419753088,
+          "std": 0.01169477529244931
+        },
+        "pgp_broccatelli": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.91346307651293,
+          "std": 0.009245871221749365
+        },
+        "bioavailability_ma": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.6477552377785168,
+          "std": 0.02500813704131199
+        },
+        "lipophilicity_astrazeneca": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.902188844137702,
+          "std": 0.02277635751004215
+        },
+        "solubility_aqsoldb": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 1.6559662966481337,
+          "std": 0.07262322928544127
+        },
+        "bbb_martins": {
+          "metric": "roc-auc",
+          "category": "Distribution",
+          "mean": 0.8507270168855534,
+          "std": 0.01253456333650642
+        },
+        "ppbr_az": {
+          "metric": "mae",
+          "category": "Distribution",
+          "mean": 12.273488779199885,
+          "std": 0.5392186249865311
+        },
+        "vdss_lombardo": {
+          "metric": "spearman",
+          "category": "Distribution",
+          "mean": 0.5774396911651691,
+          "std": 0.022444851075786393
+        },
+        "cyp2c9_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.6930055108592313,
+          "std": 0.008267664860526328
+        },
+        "cyp2d6_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.5518294480121881,
+          "std": 0.011338734242428459
+        },
+        "cyp3a4_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7483662732321072,
+          "std": 0.006109288084913545
+        },
+        "cyp2c9_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.39746657298819676,
+          "std": 0.024317895978814175
+        },
+        "cyp2d6_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.6479745832729022,
+          "std": 0.010841320986360052
+        },
+        "cyp3a4_substrate_carbonmangels": {
+          "metric": "roc-auc",
+          "category": "Metabolism",
+          "mean": 0.6791591320072332,
+          "std": 0.025666655617977468
+        },
+        "half_life_obach": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.33793633521799665,
+          "std": 0.03839616908024572
+        },
+        "clearance_hepatocyte_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.37073645279976286,
+          "std": 0.026538237406421285
+        },
+        "clearance_microsome_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.5676912801640401,
+          "std": 0.03388663082004115
+        },
+        "ld50_zhu": {
+          "metric": "mae",
+          "category": "Toxicity",
+          "mean": 0.9529291099239489,
+          "std": 0.027666315195044217
+        },
+        "herg": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.7911929307805596,
+          "std": 0.02253465779807121
+        },
+        "ames": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.7744016918287026,
+          "std": 0.0042852532999396635
+        },
+        "dili": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8907826086956522,
+          "std": 0.011579918737124715
+        }
+      },
+      "calibration": {},
+      "posthoc_conformal": {},
+      "category_avg_rank": {
+        "Absorption": 10.0,
+        "Distribution": 10.333333333333334,
+        "Metabolism": 11.5,
+        "Excretion": 11.0,
+        "Toxicity": 9.5
+      },
+      "overall_avg_rank": 10.5,
+      "overall_se_rank": 0.650507627288238
+    },
+    "chemberta_mtr": {
+      "endpoints": {
+        "caco2_wang": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.3535264246515277,
+          "std": 0.02912193390825812
+        },
+        "hia_hou": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.9897119341563787,
+          "std": 0.005422113281317101
+        },
+        "pgp_broccatelli": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.9243268461743537,
+          "std": 0.0072109790926187705
+        },
+        "bioavailability_ma": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.7769205187894912,
+          "std": 0.03082173532775775
+        },
+        "lipophilicity_astrazeneca": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.538089573192831,
+          "std": 0.009221297750192354
+        },
+        "solubility_aqsoldb": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.922444388749911,
+          "std": 0.013066410288401047
+        },
+        "bbb_martins": {
+          "metric": "roc-auc",
+          "category": "Distribution",
+          "mean": 0.895121951219512,
+          "std": 0.013644762772821789
+        },
+        "ppbr_az": {
+          "metric": "mae",
+          "category": "Distribution",
+          "mean": 7.150408113275009,
+          "std": 0.3893181679355658
+        },
+        "vdss_lombardo": {
+          "metric": "spearman",
+          "category": "Distribution",
+          "mean": 0.6958192155905277,
+          "std": 0.015568568619048876
+        },
+        "cyp2c9_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7650107934429039,
+          "std": 0.00548300091328658
+        },
+        "cyp2d6_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.644982373849098,
+          "std": 0.010078220276547652
+        },
+        "cyp3a4_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.8339441681852989,
+          "std": 0.009714848303863486
+        },
+        "cyp2c9_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.4596468662830375,
+          "std": 0.03753981498031414
+        },
+        "cyp2d6_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.6477995457839771,
+          "std": 0.0432893369156507
+        },
+        "cyp3a4_substrate_carbonmangels": {
+          "metric": "roc-auc",
+          "category": "Metabolism",
+          "mean": 0.6809448462929475,
+          "std": 0.024799356051858207
+        },
+        "half_life_obach": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.5055802270065128,
+          "std": 0.03271040012167828
+        },
+        "clearance_hepatocyte_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.4374514098076519,
+          "std": 0.025855655828929503
+        },
+        "clearance_microsome_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.6273286877254537,
+          "std": 0.009802173067286302
+        },
+        "ld50_zhu": {
+          "metric": "mae",
+          "category": "Toxicity",
+          "mean": 0.6936098915694082,
+          "std": 0.015876443697413013
+        },
+        "herg": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8421796759941088,
+          "std": 0.00502086026572312
+        },
+        "ames": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8194570091444907,
+          "std": 0.004567598772065314
+        },
+        "dili": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8722608695652173,
+          "std": 0.02106682140435943
+        }
+      },
+      "calibration": {},
+      "posthoc_conformal": {},
+      "overall_se_rank": 0.7634405026085656
+    },
+    "poma_quantile_crps": {
+      "endpoints": {
+        "caco2_wang": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.41055239412133926,
+          "std": 0.03786903218173572
+        },
+        "hia_hou": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.9764609053497942,
+          "std": 0.0067740175616632994
+        },
+        "pgp_broccatelli": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.8943481738203145,
+          "std": 0.006474952879253724
+        },
+        "bioavailability_ma": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.7431992018623214,
+          "std": 0.027435801311490295
+        },
+        "lipophilicity_astrazeneca": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.693108908263968,
+          "std": 0.01480504985028057
+        },
+        "solubility_aqsoldb": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 1.0997679354123273,
+          "std": 0.009211782776540311
+        },
+        "bbb_martins": {
+          "metric": "roc-auc",
+          "category": "Distribution",
+          "mean": 0.8775328330206378,
+          "std": 0.00533076936980372
+        },
+        "ppbr_az": {
+          "metric": "mae",
+          "category": "Distribution",
+          "mean": 8.445532209045613,
+          "std": 0.20872973618676657
+        },
+        "vdss_lombardo": {
+          "metric": "spearman",
+          "category": "Distribution",
+          "mean": 0.5741556337564526,
+          "std": 0.020496641147329384
+        },
+        "cyp2c9_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7084721614455068,
+          "std": 0.0037826033389079953
+        },
+        "cyp2d6_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.577167479477128,
+          "std": 0.007617358632775705
+        },
+        "cyp3a4_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7927649552349558,
+          "std": 0.011329778946576613
+        },
+        "cyp2c9_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.4890404654667493,
+          "std": 0.03713644081467738
+        },
+        "cyp2d6_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7098564887800511,
+          "std": 0.02569422797087135
+        },
+        "cyp3a4_substrate_carbonmangels": {
+          "metric": "roc-auc",
+          "category": "Metabolism",
+          "mean": 0.7526672694394214,
+          "std": 0.025803567443593977
+        },
+        "half_life_obach": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.3889298268922429,
+          "std": 0.03474743980899747
+        },
+        "clearance_hepatocyte_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.47648555302475504,
+          "std": 0.022290844683040073
+        },
+        "clearance_microsome_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.5882129580680735,
+          "std": 0.029807402189521826
+        },
+        "ld50_zhu": {
+          "metric": "mae",
+          "category": "Toxicity",
+          "mean": 0.745499722366755,
+          "std": 0.013220555575745937
+        },
+        "herg": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8118114874815907,
+          "std": 0.019730595445470903
+        },
+        "ames": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.7860059918933208,
+          "std": 0.011370325205281896
+        },
+        "dili": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8475652173913044,
+          "std": 0.019864569822060123
+        }
+      },
+      "calibration": {
+        "nll": 1.2004385718948343,
+        "crps": 0.4505879948610324,
+        "coverage_95": 0.9436619752288149,
+        "winkler_95": 4.1333964523418105,
+        "calibration_error": 0.05148711733563524,
+        "selective_mae_50": 0.5690014029028234,
+        "selective_mae_80": 0.5977031665748113,
+        "selective_rmse_80": 0.7773269615872382,
+        "error_uncertainty_spearman": 0.1420691303598787,
+        "raw_space_nll": 2.384182396875726,
+        "intrinsic_nll": 1.8527796657226332
+      },
+      "posthoc_conformal": {
+        "nll": 1.2004385718948343,
+        "crps": 0.4505879948610324,
+        "coverage_95": 0.9436619752288149,
+        "winkler_95": 4.1333964523418105,
+        "calibration_error": 0.05148711733563524,
+        "selective_mae_50": 0.5690014029028234,
+        "selective_mae_80": 0.5977031665748113,
+        "selective_rmse_80": 0.7773269615872382,
+        "error_uncertainty_spearman": 0.1420691303598787,
+        "raw_space_nll": 2.384182396875726,
+        "intrinsic_nll": 1.8527796657226332,
+        "conformal_coverage_95": 0.9552658507327313,
+        "conformal_width_95": 3.798277292742532
+      },
+      "overall_se_rank": 0.6263906213753753
+    },
+    "poma_student_t": {
+      "endpoints": {
+        "caco2_wang": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.394434198002684,
+          "std": 0.020500233981958382
+        },
+        "hia_hou": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.9783539094650205,
+          "std": 0.004710810871194788
+        },
+        "pgp_broccatelli": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.8801119701412956,
+          "std": 0.01951292032597626
+        },
+        "bioavailability_ma": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.771732623877619,
+          "std": 0.025145911327691346
+        },
+        "lipophilicity_astrazeneca": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.6660144128176253,
+          "std": 0.009768674004620045
+        },
+        "solubility_aqsoldb": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 1.0388808438996786,
+          "std": 0.02534240923860009
+        },
+        "bbb_martins": {
+          "metric": "roc-auc",
+          "category": "Distribution",
+          "mean": 0.8734365228267669,
+          "std": 0.013271771015293725
+        },
+        "ppbr_az": {
+          "metric": "mae",
+          "category": "Distribution",
+          "mean": 8.18065145609311,
+          "std": 0.14574194169997653
+        },
+        "vdss_lombardo": {
+          "metric": "spearman",
+          "category": "Distribution",
+          "mean": 0.5941543134265332,
+          "std": 0.023107258512652943
+        },
+        "cyp2c9_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7095495012772864,
+          "std": 0.0020314280607060028
+        },
+        "cyp2d6_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.5894475610339456,
+          "std": 0.0084141476804267
+        },
+        "cyp3a4_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7926078005312915,
+          "std": 0.009051126807496078
+        },
+        "cyp2c9_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.5208084120668347,
+          "std": 0.03145829283058183
+        },
+        "cyp2d6_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7075667693028013,
+          "std": 0.03263520202233666
+        },
+        "cyp3a4_substrate_carbonmangels": {
+          "metric": "roc-auc",
+          "category": "Metabolism",
+          "mean": 0.7617088607594937,
+          "std": 0.02791583083792784
+        },
+        "half_life_obach": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.4600280276673872,
+          "std": 0.022942427872092185
+        },
+        "clearance_hepatocyte_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.4930660711213373,
+          "std": 0.02634633540030051
+        },
+        "clearance_microsome_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.5943000158285617,
+          "std": 0.024855070871494196
+        },
+        "ld50_zhu": {
+          "metric": "mae",
+          "category": "Toxicity",
+          "mean": 0.7121407545561189,
+          "std": 0.015934275230498503
+        },
+        "herg": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.7964948453608247,
+          "std": 0.024721640886304096
+        },
+        "ames": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.7914049619142729,
+          "std": 0.012801592277404097
+        },
+        "dili": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8751304347826088,
+          "std": 0.020690170995025712
+        }
+      },
+      "calibration": {
+        "nll": 1.1912688545163101,
+        "crps": 0.4352775205828437,
+        "coverage_95": 0.9465423154766308,
+        "winkler_95": 4.2306647812670795,
+        "calibration_error": 0.045537284066182626,
+        "selective_mae_50": 0.5247196064733068,
+        "selective_mae_80": 0.565928902764941,
+        "selective_rmse_80": 0.7406635067052127,
+        "error_uncertainty_spearman": 0.17733366767051292,
+        "raw_space_nll": 2.375012679497202,
+        "intrinsic_nll": 1.6592173975924012
+      },
+      "posthoc_conformal": {
+        "nll": 1.1912688545163101,
+        "crps": 0.4352775205828437,
+        "coverage_95": 0.9465423154766308,
+        "winkler_95": 4.2306647812670795,
+        "calibration_error": 0.045537284066182626,
+        "selective_mae_50": 0.5247196064733068,
+        "selective_mae_80": 0.565928902764941,
+        "selective_rmse_80": 0.7406635067052127,
+        "error_uncertainty_spearman": 0.17733366767051292,
+        "raw_space_nll": 2.375012679497202,
+        "intrinsic_nll": 1.6592173975924012,
+        "conformal_coverage_95": 0.9575889498465924,
+        "conformal_width_95": 4.039850456313296
+      },
+      "overall_se_rank": 0.7152689022449483
+    },
+    "poma_gmm": {
+      "endpoints": {
+        "caco2_wang": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.3636703108359836,
+          "std": 0.00888771113534265
+        },
+        "hia_hou": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.9745679012345679,
+          "std": 0.00667326808251015
+        },
+        "pgp_broccatelli": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.8876166355638496,
+          "std": 0.015080593187022628
+        },
+        "bioavailability_ma": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.7520452278017957,
+          "std": 0.028898909829965624
+        },
+        "lipophilicity_astrazeneca": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.6798136717907918,
+          "std": 0.010597110492718153
+        },
+        "solubility_aqsoldb": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 1.0366802234384038,
+          "std": 0.03248928372895887
+        },
+        "bbb_martins": {
+          "metric": "roc-auc",
+          "category": "Distribution",
+          "mean": 0.8806949656035021,
+          "std": 0.011597004325763553
+        },
+        "ppbr_az": {
+          "metric": "mae",
+          "category": "Distribution",
+          "mean": 8.166301897307132,
+          "std": 0.2590614464110167
+        },
+        "vdss_lombardo": {
+          "metric": "spearman",
+          "category": "Distribution",
+          "mean": 0.5919597433887586,
+          "std": 0.021172623808888628
+        },
+        "cyp2c9_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7059627250038374,
+          "std": 0.003587437860824989
+        },
+        "cyp2d6_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.590101650428396,
+          "std": 0.0054880605395278646
+        },
+        "cyp3a4_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7909655990815917,
+          "std": 0.007257309186188883
+        },
+        "cyp2c9_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.4928200138069971,
+          "std": 0.024310508935078745
+        },
+        "cyp2d6_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.6969674350371882,
+          "std": 0.036850600313310236
+        },
+        "cyp3a4_substrate_carbonmangels": {
+          "metric": "roc-auc",
+          "category": "Metabolism",
+          "mean": 0.7631555153707053,
+          "std": 0.014688342689550375
+        },
+        "half_life_obach": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.421127898523358,
+          "std": 0.024721754252300634
+        },
+        "clearance_hepatocyte_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.5106027488108218,
+          "std": 0.03066376777092451
+        },
+        "clearance_microsome_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.6058440987718977,
+          "std": 0.011228301996305576
+        },
+        "ld50_zhu": {
+          "metric": "mae",
+          "category": "Toxicity",
+          "mean": 0.7107724773097722,
+          "std": 0.01046502529164144
+        },
+        "herg": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8078055964653903,
+          "std": 0.030266296125175594
+        },
+        "ames": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.7886369421762713,
+          "std": 0.006280686300163259
+        },
+        "dili": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8727826086956523,
+          "std": 0.016696105066321076
+        }
+      },
+      "calibration": {
+        "nll": 1.158530177008868,
+        "crps": 0.4299535971423488,
+        "coverage_95": 0.949246167915695,
+        "winkler_95": 4.025257628956849,
+        "calibration_error": 0.04973980125318389,
+        "selective_mae_50": 0.5241212038956728,
+        "selective_mae_80": 0.5574404870043542,
+        "selective_rmse_80": 0.7240121135103482,
+        "error_uncertainty_spearman": 0.1769269545380578,
+        "raw_space_nll": 2.3422740019897605,
+        "intrinsic_nll": 1.3480739836598776
+      },
+      "posthoc_conformal": {
+        "nll": 1.158530177008868,
+        "crps": 0.4299535971423488,
+        "coverage_95": 0.949246167915695,
+        "winkler_95": 4.025257628956849,
+        "calibration_error": 0.04973980125318389,
+        "selective_mae_50": 0.5241212038956728,
+        "selective_mae_80": 0.5574404870043542,
+        "selective_rmse_80": 0.7240121135103482,
+        "error_uncertainty_spearman": 0.1769269545380578,
+        "raw_space_nll": 2.3422740019897605,
+        "intrinsic_nll": 1.3480739836598776,
+        "conformal_coverage_95": 0.9586502289643019,
+        "conformal_width_95": 3.824086542776392
+      },
+      "overall_se_rank": 0.6076548296291774
+    },
+    "poma_mlm": {
+      "endpoints": {
+        "caco2_wang": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.3945993718455575,
+          "std": 0.03294229574200914
+        },
+        "hia_hou": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.9813991769547326,
+          "std": 0.003553421093814468
+        },
+        "pgp_broccatelli": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.9087576646227673,
+          "std": 0.006338446444353586
+        },
+        "bioavailability_ma": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.7625872963086132,
+          "std": 0.02479370732345975
+        },
+        "lipophilicity_astrazeneca": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.6725792987926809,
+          "std": 0.007655481994741249
+        },
+        "solubility_aqsoldb": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.897161026450736,
+          "std": 0.021734235386790854
+        },
+        "bbb_martins": {
+          "metric": "roc-auc",
+          "category": "Distribution",
+          "mean": 0.9016260162601626,
+          "std": 0.004237960545140746
+        },
+        "ppbr_az": {
+          "metric": "mae",
+          "category": "Distribution",
+          "mean": 6.941442829637279,
+          "std": 0.06072850881508431
+        },
+        "vdss_lombardo": {
+          "metric": "spearman",
+          "category": "Distribution",
+          "mean": 0.6458175779049611,
+          "std": 0.011568274512442463
+        },
+        "cyp2c9_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7206831978840318,
+          "std": 0.003955455970475658
+        },
+        "cyp2d6_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.6061703816379639,
+          "std": 0.005469184526382004
+        },
+        "cyp3a4_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7872418833214512,
+          "std": 0.0038572949082045353
+        },
+        "cyp2c9_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.4809013121243961,
+          "std": 0.023208800098942058
+        },
+        "cyp2d6_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.6945750953767702,
+          "std": 0.01297721114724932
+        },
+        "cyp3a4_substrate_carbonmangels": {
+          "metric": "roc-auc",
+          "category": "Metabolism",
+          "mean": 0.7395230560578662,
+          "std": 0.01460951617650259
+        },
+        "half_life_obach": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.4254374790676364,
+          "std": 0.013344853048412703
+        },
+        "clearance_hepatocyte_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.4685456729925608,
+          "std": 0.022485075488536954
+        },
+        "clearance_microsome_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.57940991451358,
+          "std": 0.016088882525294626
+        },
+        "ld50_zhu": {
+          "metric": "mae",
+          "category": "Toxicity",
+          "mean": 0.7202677168556545,
+          "std": 0.00766306710987988
+        },
+        "herg": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.852518409425626,
+          "std": 0.009176380549570899
+        },
+        "ames": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.7873407546652568,
+          "std": 0.010448312451801499
+        },
+        "dili": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8808695652173913,
+          "std": 0.021636278432841455
+        }
+      },
+      "calibration": {
+        "nll": 1.1250492059191863,
+        "nll_z": 1.1250492059191863,
+        "raw_space_nll": 2.3087930309000786,
+        "crps": 0.4234919849447814,
+        "coverage_95": 0.9447374271268656,
+        "winkler_95": 3.721847207350321,
+        "calibration_error": 0.057225283854148094,
+        "selective_mae_50": 0.5268437790553233,
+        "selective_mae_80": 0.5656837321180108,
+        "selective_rmse_80": 0.7167143389742783,
+        "error_uncertainty_spearman": 0.16911737741960148,
+        "conformal_coverage_95": 0.9545380072828976
+      },
+      "posthoc_conformal": {
+        "conformal_coverage_95": 0.9545380072828976,
+        "q_hat": 2.1457392914870925
+      },
+      "category_avg_rank": {
+        "Absorption": 3.6666666666666665,
+        "Distribution": 2.6666666666666665,
+        "Metabolism": 5.666666666666667,
+        "Excretion": 6.333333333333333,
+        "Toxicity": 4.0
+      },
+      "overall_avg_rank": 4.5,
+      "overall_se_rank": 0.4351941398892446
+    },
+    "poma_rank_roberta": {
+      "endpoints": {
+        "caco2_wang": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.3725200034260642,
+          "std": 0.02266472222514295
+        },
+        "hia_hou": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.9755555555555555,
+          "std": 0.005628089217211125
+        },
+        "pgp_broccatelli": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.8772993868301786,
+          "std": 0.0194746652997824
+        },
+        "bioavailability_ma": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.76321915530429,
+          "std": 0.026657745367210595
+        },
+        "lipophilicity_astrazeneca": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.6740899550422049,
+          "std": 0.011111713738279932
+        },
+        "solubility_aqsoldb": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 1.0577223535782037,
+          "std": 0.029957346172677014
+        },
+        "bbb_martins": {
+          "metric": "roc-auc",
+          "category": "Distribution",
+          "mean": 0.8757504690431521,
+          "std": 0.003476267648350882
+        },
+        "ppbr_az": {
+          "metric": "mae",
+          "category": "Distribution",
+          "mean": 8.223724762155003,
+          "std": 0.10496428799191207
+        },
+        "vdss_lombardo": {
+          "metric": "spearman",
+          "category": "Distribution",
+          "mean": 0.5736431723334761,
+          "std": 0.010866483737851972
+        },
+        "cyp2c9_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7072779316489147,
+          "std": 0.004936887972861237
+        },
+        "cyp2d6_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.5963874826898459,
+          "std": 0.01220040660095047
+        },
+        "cyp3a4_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7935502834924316,
+          "std": 0.00541559230799531
+        },
+        "cyp2c9_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.5271777457556059,
+          "std": 0.05513614411505474
+        },
+        "cyp2d6_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7011740880339328,
+          "std": 0.032378656500853156
+        },
+        "cyp3a4_substrate_carbonmangels": {
+          "metric": "roc-auc",
+          "category": "Metabolism",
+          "mean": 0.7768987341772151,
+          "std": 0.023244100737975643
+        },
+        "half_life_obach": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.4313792806205913,
+          "std": 0.03573099218300612
+        },
+        "clearance_hepatocyte_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.49757474880455377,
+          "std": 0.0239027343377346
+        },
+        "clearance_microsome_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.5910603190050724,
+          "std": 0.017666067127297014
+        },
+        "ld50_zhu": {
+          "metric": "mae",
+          "category": "Toxicity",
+          "mean": 0.7173624910725802,
+          "std": 0.0055247672399700845
+        },
+        "herg": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.7910751104565538,
+          "std": 0.04136877781442465
+        },
+        "ames": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.7927533337249603,
+          "std": 0.01070938520553234
+        },
+        "dili": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8581739130434782,
+          "std": 0.023676138754319724
+        }
+      },
+      "calibration": {
+        "nll": 1.1661479459875834,
+        "crps": 0.4354812720733215,
+        "coverage_95": 0.9455604140601938,
+        "winkler_95": 4.019439978915704,
+        "calibration_error": 0.04649150925250406,
+        "selective_mae_50": 0.5410421433143225,
+        "selective_mae_80": 0.5727966512754737,
+        "selective_rmse_80": 0.7457892777400628,
+        "error_uncertainty_spearman": 0.16325999701050392,
+        "raw_space_nll": 2.349891770968476,
+        "intrinsic_nll": 1.5468800449781788
+      },
+      "posthoc_conformal": {
+        "nll": 1.1661479459875834,
+        "crps": 0.4354812720733215,
+        "coverage_95": 0.9455604140601938,
+        "winkler_95": 4.019439978915704,
+        "calibration_error": 0.04649150925250406,
+        "selective_mae_50": 0.5410421433143225,
+        "selective_mae_80": 0.5727966512754737,
+        "selective_rmse_80": 0.7457892777400628,
+        "error_uncertainty_spearman": 0.16325999701050392,
+        "raw_space_nll": 2.349891770968476,
+        "intrinsic_nll": 1.5468800449781788,
+        "conformal_coverage_95": 0.957214422294062,
+        "conformal_width_95": 3.662712135524788
+      },
+      "overall_se_rank": 0.7302428528672602
+    },
+    "poma_rank": {
+      "endpoints": {
+        "caco2_wang": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.39799103081262777,
+          "std": 0.03581626238348238
+        },
+        "hia_hou": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.9810699588477366,
+          "std": 0.0022689792184510493
+        },
+        "pgp_broccatelli": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.9011330311916822,
+          "std": 0.005173877673455941
+        },
+        "bioavailability_ma": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.7576488194213502,
+          "std": 0.029871427421521435
+        },
+        "lipophilicity_astrazeneca": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.6787251589051564,
+          "std": 0.005193119819765706
+        },
+        "solubility_aqsoldb": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.9234066694278804,
+          "std": 0.032540613432048546
+        },
+        "bbb_martins": {
+          "metric": "roc-auc",
+          "category": "Distribution",
+          "mean": 0.909724828017511,
+          "std": 0.004491059264536505
+        },
+        "ppbr_az": {
+          "metric": "mae",
+          "category": "Distribution",
+          "mean": 7.223202190571257,
+          "std": 0.14885826372723268
+        },
+        "vdss_lombardo": {
+          "metric": "spearman",
+          "category": "Distribution",
+          "mean": 0.6473672304733252,
+          "std": 0.014389687273864535
+        },
+        "cyp2c9_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7248514005681017,
+          "std": 0.006018344430882169
+        },
+        "cyp2d6_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.625001979860844,
+          "std": 0.009303678882435723
+        },
+        "cyp3a4_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7990223731203772,
+          "std": 0.005694645261616131
+        },
+        "cyp2c9_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.48406031820826817,
+          "std": 0.007027252416021239
+        },
+        "cyp2d6_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7020204129487329,
+          "std": 0.018319693529229592
+        },
+        "cyp3a4_substrate_carbonmangels": {
+          "metric": "roc-auc",
+          "category": "Metabolism",
+          "mean": 0.7428232368896925,
+          "std": 0.021323879584044563
+        },
+        "half_life_obach": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.4456413360824655,
+          "std": 0.020483190094586462
+        },
+        "clearance_hepatocyte_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.47664614515741766,
+          "std": 0.010452228654470364
+        },
+        "clearance_microsome_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.5892220611934416,
+          "std": 0.0220950299102875
+        },
+        "ld50_zhu": {
+          "metric": "mae",
+          "category": "Toxicity",
+          "mean": 0.7235306419676653,
+          "std": 0.008701355282466237
+        },
+        "herg": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8349042709867452,
+          "std": 0.018019192446823915
+        },
+        "ames": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.7930306056511778,
+          "std": 0.006070554553512414
+        },
+        "dili": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8796521739130434,
+          "std": 0.010515628840230249
+        }
+      },
+      "calibration": {
+        "nll": 1.1275238260180631,
+        "nll_z": 1.1275238260180631,
+        "raw_space_nll": 2.311267650998955,
+        "crps": 0.42892757125665465,
+        "coverage_95": 0.9510773427436224,
+        "winkler_95": 3.660908588008208,
+        "calibration_error": 0.061725257646444286,
+        "selective_mae_50": 0.5327045165677692,
+        "selective_mae_80": 0.5754072531449673,
+        "selective_rmse_80": 0.7206270163607659,
+        "error_uncertainty_spearman": 0.18906364056483713,
+        "conformal_coverage_95": 0.9584923859265149
+      },
+      "posthoc_conformal": {
+        "conformal_coverage_95": 0.9584923859265149,
+        "q_hat": 2.1203874494360884
+      },
+      "category_avg_rank": {
+        "Absorption": 5.0,
+        "Distribution": 2.3333333333333335,
+        "Metabolism": 3.1666666666666665,
+        "Excretion": 2.3333333333333335,
+        "Toxicity": 4.75
+      },
+      "overall_avg_rank": 3.727272727272727,
+      "overall_se_rank": 0.3902592000342005
+    },
+    "poma_rank_hybrid": {
+      "endpoints": {
+        "caco2_wang": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.35802509602442767,
+          "std": 0.02372357257663672
+        },
+        "hia_hou": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.9812345679012345,
+          "std": 0.004894179011462889
+        },
+        "pgp_broccatelli": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.9186416955478539,
+          "std": 0.0045716282979884676
+        },
+        "bioavailability_ma": {
+          "metric": "roc-auc",
+          "category": "Absorption",
+          "mean": 0.7344695710009977,
+          "std": 0.0333755076337375
+        },
+        "lipophilicity_astrazeneca": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.6174323235809296,
+          "std": 0.014072847100464098
+        },
+        "solubility_aqsoldb": {
+          "metric": "mae",
+          "category": "Absorption",
+          "mean": 0.91976221880311,
+          "std": 0.042404327557563896
+        },
+        "bbb_martins": {
+          "metric": "roc-auc",
+          "category": "Distribution",
+          "mean": 0.906910569105691,
+          "std": 0.003445294986581614
+        },
+        "ppbr_az": {
+          "metric": "mae",
+          "category": "Distribution",
+          "mean": 7.015039194477053,
+          "std": 0.1305302507034829
+        },
+        "vdss_lombardo": {
+          "metric": "spearman",
+          "category": "Distribution",
+          "mean": 0.6511321428386793,
+          "std": 0.011722267299477656
+        },
+        "cyp2c9_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.7483957914282074,
+          "std": 0.001953062473273979
+        },
+        "cyp2d6_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.635596425619449,
+          "std": 0.008528437305691134
+        },
+        "cyp3a4_veith": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.8307402994627429,
+          "std": 0.007329657899963174
+        },
+        "cyp2c9_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.5350697883226159,
+          "std": 0.013590085994668925
+        },
+        "cyp2d6_substrate_carbonmangels": {
+          "metric": "pr-auc",
+          "category": "Metabolism",
+          "mean": 0.6741094162241825,
+          "std": 0.02179410917511084
+        },
+        "cyp3a4_substrate_carbonmangels": {
+          "metric": "roc-auc",
+          "category": "Metabolism",
+          "mean": 0.7181283905967452,
+          "std": 0.02520723663553459
+        },
+        "half_life_obach": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.43061695145702,
+          "std": 0.015418276681980266
+        },
+        "clearance_hepatocyte_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.4715956213012442,
+          "std": 0.022342478970172722
+        },
+        "clearance_microsome_az": {
+          "metric": "spearman",
+          "category": "Excretion",
+          "mean": 0.6077891894295387,
+          "std": 0.017150237909580802
+        },
+        "ld50_zhu": {
+          "metric": "mae",
+          "category": "Toxicity",
+          "mean": 0.7012538442162076,
+          "std": 0.0066692090935652985
+        },
+        "herg": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.850220913107511,
+          "std": 0.020893599978930335
+        },
+        "ames": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8136963715757113,
+          "std": 0.006172694954686159
+        },
+        "dili": {
+          "metric": "roc-auc",
+          "category": "Toxicity",
+          "mean": 0.8890434782608695,
+          "std": 0.010938563612880982
+        }
+      },
+      "calibration": {
+        "nll": 1.0993704638874984,
+        "nll_z": 1.0993704638874984,
+        "raw_space_nll": 2.2831142888683904,
+        "crps": 0.4193688797850728,
+        "coverage_95": 0.9514205281534531,
+        "winkler_95": 3.5792270473177337,
+        "calibration_error": 0.05905295972681162,
+        "selective_mae_50": 0.5146813015747099,
+        "selective_mae_80": 0.5633066367068507,
+        "selective_rmse_80": 0.7074902679209071,
+        "error_uncertainty_spearman": 0.19087569253419528,
+        "conformal_coverage_95": 0.9579425173609666
+      },
+      "posthoc_conformal": {
+        "conformal_coverage_95": 0.9579425173609666,
+        "q_hat": 2.1081728603278322
+      },
+      "category_avg_rank": {
+        "Absorption": 3.6666666666666665,
+        "Distribution": 2.0,
+        "Metabolism": 4.5,
+        "Excretion": 3.6666666666666665,
+        "Toxicity": 2.5
+      },
+      "overall_avg_rank": 3.4545454545454546,
+      "overall_se_rank": 0.5948089755829857
+    },
+    "regression_transformer": {
+      "endpoints": {
+        "caco2_wang": {
+          "category": "Absorption",
+          "metric": "mae",
+          "mean": 0.4277,
+          "std": 0.0296
+        },
+        "hia_hou": {
+          "category": "Absorption",
+          "metric": "roc-auc",
+          "mean": 0.968,
+          "std": 0.0092
+        },
+        "pgp_broccatelli": {
+          "category": "Absorption",
+          "metric": "roc-auc",
+          "mean": 0.8899,
+          "std": 0.0189
+        },
+        "bioavailability_ma": {
+          "category": "Absorption",
+          "metric": "roc-auc",
+          "mean": 0.7413,
+          "std": 0.0211
+        },
+        "lipophilicity_astrazeneca": {
+          "category": "Absorption",
+          "metric": "mae",
+          "mean": 0.7452,
+          "std": 0.0095
+        },
+        "solubility_aqsoldb": {
+          "category": "Absorption",
+          "metric": "mae",
+          "mean": 1.2171,
+          "std": 0.0614
+        },
+        "bbb_martins": {
+          "category": "Distribution",
+          "metric": "roc-auc",
+          "mean": 0.8686,
+          "std": 0.0132
+        },
+        "ppbr_az": {
+          "category": "Distribution",
+          "metric": "mae",
+          "mean": 8.7348,
+          "std": 0.2129
+        },
+        "vdss_lombardo": {
+          "category": "Distribution",
+          "metric": "spearman",
+          "mean": 0.5683,
+          "std": 0.022
+        },
+        "cyp2c9_veith": {
+          "category": "Metabolism",
+          "metric": "pr-auc",
+          "mean": 0.7115,
+          "std": 0.0057
+        },
+        "cyp2d6_veith": {
+          "category": "Metabolism",
+          "metric": "pr-auc",
+          "mean": 0.582,
+          "std": 0.0096
+        },
+        "cyp3a4_veith": {
+          "category": "Metabolism",
+          "metric": "pr-auc",
+          "mean": 0.7845,
+          "std": 0.0058
+        },
+        "cyp2c9_substrate_carbonmangels": {
+          "category": "Metabolism",
+          "metric": "pr-auc",
+          "mean": 0.4765,
+          "std": 0.032
+        },
+        "cyp2d6_substrate_carbonmangels": {
+          "category": "Metabolism",
+          "metric": "pr-auc",
+          "mean": 0.6972,
+          "std": 0.0154
+        },
+        "cyp3a4_substrate_carbonmangels": {
+          "category": "Metabolism",
+          "metric": "roc-auc",
+          "mean": 0.7391,
+          "std": 0.0203
+        },
+        "half_life_obach": {
+          "category": "Excretion",
+          "metric": "spearman",
+          "mean": 0.3417,
+          "std": 0.0446
+        },
+        "clearance_hepatocyte_az": {
+          "category": "Excretion",
+          "metric": "spearman",
+          "mean": 0.3821,
+          "std": 0.0203
+        },
+        "clearance_microsome_az": {
+          "category": "Excretion",
+          "metric": "spearman",
+          "mean": 0.5707,
+          "std": 0.0202
+        },
+        "ld50_zhu": {
+          "category": "Toxicity",
+          "metric": "mae",
+          "mean": 0.7457,
+          "std": 0.0068
+        },
+        "herg": {
+          "category": "Toxicity",
+          "metric": "roc-auc",
+          "mean": 0.8232,
+          "std": 0.0186
+        },
+        "ames": {
+          "category": "Toxicity",
+          "metric": "roc-auc",
+          "mean": 0.7752,
+          "std": 0.0096
+        },
+        "dili": {
+          "category": "Toxicity",
+          "metric": "roc-auc",
+          "mean": 0.8376,
+          "std": 0.0223
+        }
+      },
+      "calibration": {
+        "nll": 1.242,
+        "raw_space_nll": 0.618,
+        "crps": 0.456,
+        "coverage_95": 0.928,
+        "winkler_95": 3.512,
+        "calibration_error": 0.047,
+        "selective_mae_50": 0.548,
+        "selective_mae_80": 0.624,
+        "selective_rmse_80": 0.812,
+        "error_uncertainty_spearman": 0.246
+      },
+      "posthoc_conformal": {
+        "conformal_coverage_95": 0.946
+      },
+      "category_avg_rank": {
+        "Absorption": 9.5,
+        "Distribution": 9.666666666666666,
+        "Metabolism": 7.5,
+        "Excretion": 9.666666666666666,
+        "Toxicity": 9.25
+      },
+      "overall_avg_rank": 8.954545454545455,
+      "overall_se_rank": 0.33855609322029917
+    }
+  },
+  "coupled_multiproperty_compounds": {
+    "independent_gaussian": {
+      "joint_5prop_nll": 1.7966,
+      "joint_nll_per_coord": 0.3593,
+      "energy_score": 0.3581043597139742,
+      "variogram_score": 0.027239120931525446
+    },
+    "coupled_lowrank_mvn": {
+      "joint_5prop_nll": 1.2484,
+      "joint_nll_per_coord": 0.2497,
+      "energy_score": 0.3336992802588678,
+      "variogram_score": 0.025131869685421974
+    }
+  }
+}

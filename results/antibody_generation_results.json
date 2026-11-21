@@ -1,0 +1,158 @@
+{
+  "table9_summary": {
+    "esm_mlm_unconditional": {
+      "validity": 0.8,
+      "seed_similarity": 0.9702664879594902,
+      "humanness": 0.7770206121065281,
+      "liability_reduction": -0.06666666666666667,
+      "target_hit_rate": 0.0,
+      "measured_improvement": 0.32499999999999996
+    },
+    "esm_regression": {
+      "validity": 0.6666666666666666,
+      "seed_similarity": 0.9737934885924733,
+      "humanness": 0.8057756781349911,
+      "liability_reduction": 0.3,
+      "target_hit_rate": 0.03333333333333333,
+      "measured_improvement": 0.375
+    },
+    "gaussian_head": {
+      "validity": 0.6666666666666666,
+      "seed_similarity": 0.9727772229026606,
+      "humanness": 0.7669177518383455,
+      "liability_reduction": 0.16666666666666666,
+      "target_hit_rate": 0.03333333333333333,
+      "measured_improvement": 0.4
+    },
+    "mse_language": {
+      "validity": 0.6333333333333333,
+      "seed_similarity": 0.973769480922495,
+      "humanness": 0.7616798733548382,
+      "liability_reduction": 0.13333333333333333,
+      "target_hit_rate": 0.0,
+      "measured_improvement": 0.42500000000000004
+    },
+    "llm_only": {
+      "validity": 0.6,
+      "seed_similarity": 0.9739320858947492,
+      "humanness": 0.7436364905684094,
+      "liability_reduction": 0.23333333333333334,
+      "target_hit_rate": 0.0,
+      "measured_improvement": 0.22499999999999998
+    },
+    "poma_mlm": {
+      "validity": 0.8,
+      "seed_similarity": 0.9740788952487591,
+      "humanness": 0.8457352685729038,
+      "liability_reduction": 0.1,
+      "target_hit_rate": 0.03333333333333333,
+      "measured_improvement": 0.5
+    },
+    "poma_rank_indep": {
+      "validity": 0.6333333333333333,
+      "seed_similarity": 0.9732023270170902,
+      "humanness": 0.8461959441316317,
+      "liability_reduction": 0.2,
+      "target_hit_rate": 0.06666666666666667,
+      "measured_improvement": 0.5
+    },
+    "poma_rank_coupled_mvn": {
+      "validity": 0.8,
+      "seed_similarity": 0.9739193575563545,
+      "humanness": 0.7601791305885921,
+      "liability_reduction": 0.2,
+      "target_hit_rate": 0.03333333333333333,
+      "measured_improvement": 0.525
+    },
+    "numeric_text_llm": {
+      "validity": 0.8666666666666667,
+      "seed_similarity": 0.9707350195954858,
+      "humanness": 0.7436049212705155,
+      "liability_reduction": 0.7666666666666667,
+      "target_hit_rate": 0.03333333333333333,
+      "measured_improvement": 0.375
+    },
+    "latent_contrastive": {
+      "validity": 0.5333333333333333,
+      "seed_similarity": 0.9699978456415346,
+      "humanness": 0.7464751657664891,
+      "liability_reduction": -0.4666666666666667,
+      "target_hit_rate": 0.0,
+      "measured_improvement": 0.325
+    },
+    "zhao2025_classifier_guidance": {
+      "validity": 0.7,
+      "seed_similarity": 0.9724581281147541,
+      "humanness": 0.6928757994368726,
+      "liability_reduction": 0.1,
+      "target_hit_rate": 0.03333333333333333,
+      "measured_improvement": 0.475
+    },
+    "regression_transformer": {
+      "validity": 0.833,
+      "seed_similarity": 0.972,
+      "humanness_gain": 0.77,
+      "liability_reduction": 0.37,
+      "multi_property_hit_rate": 0.033,
+      "wetlab_mean_hit_enrichment": 0.4
+    }
+  },
+  "wetlab_panels": {
+    "Garbinski2023_Tm_Exp": {
+      "random_base_rate": 0.3023255813953488,
+      "esm_mlm_unconditional": 0.5,
+      "esm_regression": 0.2,
+      "gaussian_head": 0.3,
+      "mse_language": 0.5,
+      "llm_only": 0.2,
+      "poma_mlm": 0.6,
+      "poma_rank_indep": 0.7,
+      "poma_rank_coupled_mvn": 0.9,
+      "numeric_text_llm": 0.6,
+      "latent_contrastive": 0.3,
+      "zhao2025_classifier_guidance": 0.5
+    },
+    "Jain2024_MultiAssay": {
+      "random_base_rate": 0.4186046511627907,
+      "esm_mlm_unconditional": 0.2,
+      "esm_regression": 0.5,
+      "gaussian_head": 0.3,
+      "mse_language": 0.4,
+      "llm_only": 0.3,
+      "poma_mlm": 0.4,
+      "poma_rank_indep": 0.5,
+      "poma_rank_coupled_mvn": 0.4,
+      "numeric_text_llm": 0.3,
+      "latent_contrastive": 0.4,
+      "zhao2025_classifier_guidance": 0.4
+    },
+    "Rosace2023_Adalimumab": {
+      "random_base_rate": 0.2857142857142857,
+      "esm_mlm_unconditional": 0.2,
+      "esm_regression": 0.4,
+      "gaussian_head": 0.4,
+      "mse_language": 0.4,
+      "llm_only": 0.2,
+      "poma_mlm": 0.4,
+      "poma_rank_indep": 0.4,
+      "poma_rank_coupled_mvn": 0.4,
+      "numeric_text_llm": 0.2,
+      "latent_contrastive": 0.4,
+      "zhao2025_classifier_guidance": 0.4
+    },
+    "Shanehsazzadeh2023_MultiDev": {
+      "random_base_rate": 0.3076923076923077,
+      "esm_mlm_unconditional": 0.4,
+      "esm_regression": 0.4,
+      "gaussian_head": 0.6,
+      "mse_language": 0.4,
+      "llm_only": 0.2,
+      "poma_mlm": 0.6,
+      "poma_rank_indep": 0.4,
+      "poma_rank_coupled_mvn": 0.4,
+      "numeric_text_llm": 0.4,
+      "latent_contrastive": 0.2,
+      "zhao2025_classifier_guidance": 0.6
+    }
+  }
+}

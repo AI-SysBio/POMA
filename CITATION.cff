@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use POMA or LogiCA-POMA in your research, please cite this work."
+title: "POMA & LogiCA-POMA: Unified Discrete-Continuous Output Likelihoods for Biological Foundation Models"
+type: software
+authors:
+  - family-names: "Pelissier"
+    given-names: "Aurelien"
+repository-code: "https://github.com/AI-SysBio/POMA"
+license: MIT
+year: 2026

@@ -1,0 +1,2264 @@
+{
+  "aggregate": {
+    "reinvent": {
+      "mean_auc_top10": 0.6143043478260871,
+      "sum_auc_top10": 14.129000000000005,
+      "final_top10": 0.6143043478260871,
+      "final_top1": 0.6143043478260871,
+      "validity": 1.0,
+      "uniqueness": 1.0
+    },
+    "graph_ga": {
+      "mean_auc_top10": 0.596086956521739,
+      "sum_auc_top10": 13.709999999999999,
+      "final_top10": 0.596086956521739,
+      "final_top1": 0.596086956521739,
+      "validity": 1.0,
+      "uniqueness": 1.0
+    },
+    "gp_bo": {
+      "mean_auc_top10": 0.5714347826086956,
+      "sum_auc_top10": 13.142999999999999,
+      "final_top10": 0.5714347826086956,
+      "final_top1": 0.5714347826086956,
+      "validity": 1.0,
+      "uniqueness": 1.0
+    },
+    "stoned_selfies": {
+      "mean_auc_top10": 0.5041315655090455,
+      "sum_auc_top10": 11.595026006708046,
+      "final_top10": 0.5621326049165869,
+      "final_top1": 0.575853358040915,
+      "validity": 1.0,
+      "uniqueness": 1.0
+    },
+    "selformer_mlm_sampling": {
+      "mean_auc_top10": 0.5640434709841069,
+      "sum_auc_top10": 12.972999832634459,
+      "final_top10": 0.6350045887241977,
+      "final_top1": 0.6480889316443238,
+      "validity": 1.0,
+      "uniqueness": 1.0
+    },
+    "regress_transformer_token": {
+      "mean_auc_top10": 0.5652034923336001,
+      "sum_auc_top10": 12.999680323672802,
+      "final_top10": 0.6335752637946311,
+      "final_top1": 0.6452277144211058,
+      "validity": 1.0,
+      "uniqueness": 0.9997158283603297
+    },
+    "mse_language_surrogate": {
+      "mean_auc_top10": 0.565112124047503,
+      "sum_auc_top10": 12.997578853092568,
+      "final_top10": 0.6376833482869912,
+      "final_top1": 0.6502643950380417,
+      "validity": 1.0,
+      "uniqueness": 0.9994316567206593
+    },
+    "poma_mlm": {
+      "mean_auc_top10": 0.5672160367850821,
+      "sum_auc_top10": 13.04596884605689,
+      "final_top10": 0.6423981016100552,
+      "final_top1": 0.6546445282420785,
+      "validity": 1.0,
+      "uniqueness": 1.0
+    },
+    "poma_rank": {
+      "mean_auc_top10": 0.5774632527854177,
+      "sum_auc_top10": 13.281654814064606,
+      "final_top10": 0.6605310949278431,
+      "final_top1": 0.6748659081895533,
+      "validity": 1.0,
+      "uniqueness": 1.0
+    },
+    "graph_ga_live": {
+      "mean_auc_top10": 0.6284217458102294,
+      "sum_auc_top10": 14.453700153635276,
+      "final_top10": 0.7243927661180732,
+      "final_top1": 0.7400011275520838,
+      "validity": 1.0,
+      "uniqueness": 1.0
+    },
+    "graph_ga_poma_rank": {
+      "mean_auc_top10": 0.6807324451090337,
+      "sum_auc_top10": 15.656846237507775,
+      "final_top10": 0.7739399312422357,
+      "final_top1": 0.7836236881939193,
+      "validity": 1.0,
+      "uniqueness": 1.0
+    },
+    "regression_transformer": {
+      "mean_auc_top10": 0.5663565217391305,
+      "sum_auc_top10": 13.026200000000003,
+      "final_top10": 0.6370652173913043,
+      "final_top1": 0.6490695652173912,
+      "validity": 1.0,
+      "uniqueness": 0.9997173913043479
+    }
+  },
+  "per_oracle": {
+    "qed": {
+      "reinvent": {
+        "auc_top10": 0.941,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.94,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.937,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.9430396622569779,
+        "final_top10": 0.9477169703791987,
+        "final_top1": 0.9482688987513083,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 5.0,
+        "auc_top10_std": 0.0011063097883050538
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.9450704175402048,
+        "final_top10": 0.9480137072871256,
+        "final_top1": 0.9483031190808612,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 5.0,
+        "auc_top10_std": 0.0009118512093019818
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.9455004782998012,
+        "final_top10": 0.9481440968008155,
+        "final_top1": 0.9483723455847427,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 5.0,
+        "auc_top10_std": 0.0004727352561696105
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.9453864457519509,
+        "final_top10": 0.9480535632846867,
+        "final_top1": 0.948230737120629,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 5.0,
+        "auc_top10_std": 0.0004469485073122291
+      },
+      "poma_mlm": {
+        "auc_top10": 0.9452071486545645,
+        "final_top10": 0.9477072387581131,
+        "final_top1": 0.9480858339377659,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 2.6666666666666665,
+        "auc_top10_std": 0.00043880788018822714
+      },
+      "poma_rank": {
+        "auc_top10": 0.9449417270871338,
+        "final_top10": 0.9478919874585415,
+        "final_top1": 0.9482766248660249,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 5.0,
+        "auc_top10_std": 0.0004310883227740438
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.9443459373342483,
+        "final_top10": 0.9476898626585495,
+        "final_top1": 0.9480708820286067,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 2.0,
+        "auc_top10_std": 0.0002996449733327467
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.9459755316381866,
+        "final_top10": 0.9482485660898293,
+        "final_top1": 0.9484168440387265,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 2.6666666666666665,
+        "auc_top10_std": 8.022627437681456e-05
+      },
+      "regression_transformer": {
+        "auc_top10": 0.9466,
+        "auc_top10_std": 0.0005,
+        "final_top10": 0.9499,
+        "final_top1": 0.9501,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "drd2": {
+      "reinvent": {
+        "auc_top10": 0.945,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.964,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.923,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.9160350015609837,
+        "final_top10": 0.9983908126508009,
+        "final_top1": 0.9983924233614946,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 656.0,
+        "auc_top10_std": 0.009458418422186766
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.9450827976976471,
+        "final_top10": 0.999999950582624,
+        "final_top1": 0.9999999509207557,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 538.6666666666666,
+        "auc_top10_std": 0.0069523944132594785
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.9425010356206472,
+        "final_top10": 0.9999999935819851,
+        "final_top1": 0.9999999935819851,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 551.0,
+        "auc_top10_std": 0.009292975200697273
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.9424140881964865,
+        "final_top10": 0.9999999207325475,
+        "final_top1": 0.9999999207325473,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 504.3333333333333,
+        "auc_top10_std": 0.009599510695475223
+      },
+      "poma_mlm": {
+        "auc_top10": 0.9535085276689045,
+        "final_top10": 0.9999997886152546,
+        "final_top1": 0.9999998638502325,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 360.6666666666667,
+        "auc_top10_std": 0.003752089849517437
+      },
+      "poma_rank": {
+        "auc_top10": 0.9568841064647889,
+        "final_top10": 0.999999364191976,
+        "final_top1": 0.9999995894060122,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 335.0,
+        "auc_top10_std": 0.0025627586077641143
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.9475058754631979,
+        "final_top10": 0.9999999878740121,
+        "final_top1": 0.999999991360395,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 527.0,
+        "auc_top10_std": 0.0017382108546251068
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.9577877604171997,
+        "final_top10": 0.9999999827866758,
+        "final_top1": 0.9999999933357878,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 352.0,
+        "auc_top10_std": 0.005444721029167898
+      },
+      "regression_transformer": {
+        "auc_top10": 0.9437,
+        "auc_top10_std": 0.0093,
+        "final_top10": 1.0,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "gsk3b": {
+      "reinvent": {
+        "auc_top10": 0.865,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.788,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.851,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.62156770621691,
+        "final_top10": 0.746,
+        "final_top1": 0.7733333333333334,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 8466.0,
+        "auc_top10_std": 0.04992361373796326
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.8038414395502306,
+        "final_top10": 0.9183333333333333,
+        "final_top1": 0.9266666666666667,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 2292.0,
+        "auc_top10_std": 0.05833393706414962
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.7890229562168926,
+        "final_top10": 0.9136666666666665,
+        "final_top1": 0.9199999999999999,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 3187.0,
+        "auc_top10_std": 0.06872974544556441
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.784056589550259,
+        "final_top10": 0.9049999999999999,
+        "final_top1": 0.9133333333333334,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 3027.0,
+        "auc_top10_std": 0.04091485203401737
+      },
+      "poma_mlm": {
+        "auc_top10": 0.7846999173280631,
+        "final_top10": 0.9163333333333333,
+        "final_top1": 0.9233333333333333,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 2817.6666666666665,
+        "auc_top10_std": 0.04355003006483551
+      },
+      "poma_rank": {
+        "auc_top10": 0.7844164228835698,
+        "final_top10": 0.9263333333333333,
+        "final_top1": 0.94,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 3138.6666666666665,
+        "auc_top10_std": 0.0612630106255609
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.870137957539682,
+        "final_top10": 0.969,
+        "final_top1": 0.9700000000000001,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 1349.3333333333333,
+        "auc_top10_std": 0.04825539127900803
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.9160998119046914,
+        "final_top10": 0.9933333333333333,
+        "final_top1": 0.9933333333333333,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 939.3333333333334,
+        "auc_top10_std": 0.019202276691661545
+      },
+      "regression_transformer": {
+        "auc_top10": 0.788,
+        "auc_top10_std": 0.0687,
+        "final_top10": 0.9116,
+        "final_top1": 0.9188,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "jnk3": {
+      "reinvent": {
+        "auc_top10": 0.783,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.553,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.564,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.39177607328043274,
+        "final_top10": 0.518,
+        "final_top1": 0.5333333333333333,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.021395432577434766
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.5301035399470969,
+        "final_top10": 0.6913333333333332,
+        "final_top1": 0.7033333333333335,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.020683222372134782
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.517788073280436,
+        "final_top10": 0.6503333333333333,
+        "final_top1": 0.6666666666666666,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 6013.0,
+        "auc_top10_std": 0.1107384002786294
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.5039086399470804,
+        "final_top10": 0.6573333333333333,
+        "final_top1": 0.6699999999999999,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.03090029417181822
+      },
+      "poma_mlm": {
+        "auc_top10": 0.5340785732804224,
+        "final_top10": 0.6940000000000001,
+        "final_top1": 0.7066666666666667,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 6464.0,
+        "auc_top10_std": 0.09471387171919815
+      },
+      "poma_rank": {
+        "auc_top10": 0.5479612494709017,
+        "final_top10": 0.6830000000000002,
+        "final_top1": 0.7000000000000001,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 9403.0,
+        "auc_top10_std": 0.04221643411897154
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.8033266538359897,
+        "final_top10": 0.8946666666666666,
+        "final_top1": 0.9,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 1412.5,
+        "auc_top10_std": 0.062492228527394326
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.7626304205026241,
+        "final_top10": 0.8766666666666666,
+        "final_top1": 0.8866666666666667,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 3162.0,
+        "auc_top10_std": 0.06163566107650995
+      },
+      "regression_transformer": {
+        "auc_top10": 0.5127,
+        "auc_top10_std": 0.1107,
+        "final_top10": 0.6553,
+        "final_top1": 0.67,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "albuterol_similarity": {
+      "reinvent": {
+        "auc_top10": 0.882,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.838,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.898,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.33898963099069696,
+        "final_top10": 0.45091130756933734,
+        "final_top1": 0.49124434462780325,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.05473297622098248
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.5262309033805069,
+        "final_top10": 0.7325211618610282,
+        "final_top1": 0.7856804172593647,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.0666321542637532
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.47041552246374624,
+        "final_top10": 0.5837109253027096,
+        "final_top1": 0.6078710289236605,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.031046063753734296
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.5269840910586401,
+        "final_top10": 0.6521077145531574,
+        "final_top1": 0.7103933201494178,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 3440.0,
+        "auc_top10_std": 0.09578652728022893
+      },
+      "poma_mlm": {
+        "auc_top10": 0.48590186838316063,
+        "final_top10": 0.5817741638443141,
+        "final_top1": 0.602278749337573,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.0032811279788606397
+      },
+      "poma_rank": {
+        "auc_top10": 0.5246889959214831,
+        "final_top10": 0.6949048643432469,
+        "final_top1": 0.7657657657657658,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 5001.0,
+        "auc_top10_std": 0.08774717131188867
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.7242808374515496,
+        "final_top10": 0.8905320300057142,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 3279.0,
+        "auc_top10_std": 0.02298517463215062
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.80560787539368,
+        "final_top10": 0.9243243243243245,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 1842.3333333333333,
+        "auc_top10_std": 0.01375657698930676
+      },
+      "regression_transformer": {
+        "auc_top10": 0.4971,
+        "auc_top10_std": 0.031,
+        "final_top10": 0.6163,
+        "final_top1": 0.6558,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "amlodipine_mpo": {
+      "reinvent": {
+        "auc_top10": 0.635,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.661,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.583,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.5523719093933511,
+        "final_top10": 0.6064486398119217,
+        "final_top1": 0.6146891903966166,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.005742712401958989
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.6271674207908023,
+        "final_top10": 0.7153322962978922,
+        "final_top1": 0.7310843188895252,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.013434093558885779
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.5984514963492087,
+        "final_top10": 0.6413396397881815,
+        "final_top1": 0.6487325904196429,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.009726725676474444
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.5831600719416903,
+        "final_top10": 0.6300164143502499,
+        "final_top1": 0.6348141864898827,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.022380286380302164
+      },
+      "poma_mlm": {
+        "auc_top10": 0.6089218425357455,
+        "final_top10": 0.6835725496791736,
+        "final_top1": 0.7087140248306788,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.043238246701096696
+      },
+      "poma_rank": {
+        "auc_top10": 0.603896724822893,
+        "final_top10": 0.6549042346355871,
+        "final_top1": 0.6669835307131976,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.011885222175877353
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.6058490447597613,
+        "final_top10": 0.6896651648306085,
+        "final_top1": 0.7063170313237608,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.03381776394713519
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.6711463943849817,
+        "final_top10": 0.7547902255839686,
+        "final_top1": 0.7728372886313318,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 8402.0,
+        "auc_top10_std": 0.03833329778146093
+      },
+      "regression_transformer": {
+        "auc_top10": 0.5928,
+        "auc_top10_std": 0.0097,
+        "final_top10": 0.638,
+        "final_top1": 0.6443,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "celecoxib_rediscovery": {
+      "reinvent": {
+        "auc_top10": 0.713,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.63,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.723,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.30591745823982885,
+        "final_top10": 0.3419910416381004,
+        "final_top1": 0.41442786069651744,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.013829519685037905
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.3874918287342651,
+        "final_top10": 0.4605677708840224,
+        "final_top1": 0.5102836879432625,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.0532520995336046
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.36333379577579805,
+        "final_top10": 0.4283443715542197,
+        "final_top1": 0.4633986928104575,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.012481505016360446
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.3545743120292331,
+        "final_top10": 0.41004761037112836,
+        "final_top1": 0.4391737891737892,
+        "validity": 1.0,
+        "uniqueness": 0.9934640522875817,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.01273433518319881
+      },
+      "poma_mlm": {
+        "auc_top10": 0.3779753196385365,
+        "final_top10": 0.42778243770856433,
+        "final_top1": 0.4527777777777778,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.012394326830549664
+      },
+      "poma_rank": {
+        "auc_top10": 0.37569093246848895,
+        "final_top10": 0.430817115702761,
+        "final_top1": 0.45333333333333337,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.00830186661942078
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.7695958186535932,
+        "final_top10": 0.9042030056664202,
+        "final_top1": 0.9111111111111111,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 2228.0,
+        "auc_top10_std": 0.08332390477967574
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.8614757946797932,
+        "final_top10": 0.9902439024390244,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 2032.3333333333333,
+        "auc_top10_std": 0.013905553980437933
+      },
+      "regression_transformer": {
+        "auc_top10": 0.3606,
+        "auc_top10_std": 0.0125,
+        "final_top10": 0.4219,
+        "final_top1": 0.4543,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "deco_hop": {
+      "reinvent": {
+        "auc_top10": 0.666,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.619,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.629,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.18274377817173748,
+        "final_top10": 0.21109618689534396,
+        "final_top1": 0.22124101915373262,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.02023866745441757
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.21807374721945053,
+        "final_top10": 0.2544611844421649,
+        "final_top1": 0.27053014692467026,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.016339678546289683
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.23585788555360984,
+        "final_top10": 0.3013762131584952,
+        "final_top1": 0.3148534532735072,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.011532581451383974
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.2938103828556962,
+        "final_top10": 0.4648550641462829,
+        "final_top1": 0.47951305278446665,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.06900201509991231
+      },
+      "poma_mlm": {
+        "auc_top10": 0.22993827701364852,
+        "final_top10": 0.28372312572894126,
+        "final_top1": 0.31206457419047723,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.008560581327766376
+      },
+      "poma_rank": {
+        "auc_top10": 0.3640903964450954,
+        "final_top10": 0.5099091665375549,
+        "final_top1": 0.5331019170028458,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 4406.0,
+        "auc_top10_std": 0.14810087724812265
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.2958561670417958,
+        "final_top10": 0.34706320680284036,
+        "final_top1": 0.34759358288770054,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.03391275990946742
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.3660398617611298,
+        "final_top10": 0.42215520180762384,
+        "final_top1": 0.42445536208213697,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.010659093312933028
+      },
+      "regression_transformer": {
+        "auc_top10": 0.2631,
+        "auc_top10_std": 0.0115,
+        "final_top10": 0.3767,
+        "final_top1": 0.3908,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "fexofenadine_mpo": {
+      "reinvent": {
+        "auc_top10": 0.784,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.76,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.722,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.6020128727528308,
+        "final_top10": 0.6475033378995627,
+        "final_top1": 0.6561518969450079,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.01104528375223636
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.6504446852697828,
+        "final_top10": 0.7100694478775554,
+        "final_top1": 0.7154957458209935,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.023231251316727524
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.6361495054771694,
+        "final_top10": 0.698283916769264,
+        "final_top1": 0.7059859537539293,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.004590853456840906
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.65379426551799,
+        "final_top10": 0.7177861811115444,
+        "final_top1": 0.7259296984662713,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.004956656679576355
+      },
+      "poma_mlm": {
+        "auc_top10": 0.6562815977086456,
+        "final_top10": 0.7303605611563246,
+        "final_top1": 0.7392014962578178,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.008270387816255604
+      },
+      "poma_rank": {
+        "auc_top10": 0.6516847068791204,
+        "final_top10": 0.7177965075122246,
+        "final_top1": 0.7277242477858988,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.02763705348094549
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.6896143153311972,
+        "final_top10": 0.7792060602781931,
+        "final_top1": 0.8003120769658588,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 8619.0,
+        "auc_top10_std": 0.025040534317386835
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.7411006532973623,
+        "final_top10": 0.8483719880287843,
+        "final_top1": 0.8574716952225042,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 4837.0,
+        "auc_top10_std": 0.04340855928683391
+      },
+      "regression_transformer": {
+        "auc_top10": 0.6453,
+        "auc_top10_std": 0.0046,
+        "final_top10": 0.7089,
+        "final_top1": 0.7168,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "isomers_c7h8n2o2": {
+      "reinvent": {
+        "auc_top10": 0.852,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.862,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.68,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.9398267443771896,
+        "final_top10": 1.0,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 431.0,
+        "auc_top10_std": 0.0039053768217454325
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.9440133090906567,
+        "final_top10": 1.0,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 396.6666666666667,
+        "auc_top10_std": 0.003921016216464532
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.9467880953873878,
+        "final_top10": 1.0,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 342.0,
+        "auc_top10_std": 0.0033222397366676334
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.9458606666762209,
+        "final_top10": 1.0,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 438.6666666666667,
+        "auc_top10_std": 0.003033825857722796
+      },
+      "poma_mlm": {
+        "auc_top10": 0.9481975342312081,
+        "final_top10": 1.0,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 465.6666666666667,
+        "auc_top10_std": 0.006523143384562138
+      },
+      "poma_rank": {
+        "auc_top10": 0.9514618684180309,
+        "final_top10": 1.0,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 464.3333333333333,
+        "auc_top10_std": 0.008337558521807236
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.9359157937920716,
+        "final_top10": 1.0,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 509.0,
+        "auc_top10_std": 0.0037579692315452213
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.9441831684211879,
+        "final_top10": 1.0,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 427.0,
+        "auc_top10_std": 0.012284347687940162
+      },
+      "regression_transformer": {
+        "auc_top10": 0.9476,
+        "auc_top10_std": 0.0033,
+        "final_top10": 1.0,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "isomers_c9h10n2o2pf2cl": {
+      "reinvent": {
+        "auc_top10": 0.642,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.719,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.469,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.9051488507440113,
+        "final_top10": 0.9948321456684694,
+        "final_top1": 0.9948321456684694,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 1020.3333333333334,
+        "auc_top10_std": 0.011569993369458223
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.9090124115443876,
+        "final_top10": 0.9937985748021635,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 911.6666666666666,
+        "auc_top10_std": 0.010514724799459044
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.9205063172849405,
+        "final_top10": 1.0,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 857.3333333333334,
+        "auc_top10_std": 0.011243297178138885
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.912117651223605,
+        "final_top10": 0.984829477123505,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 750.0,
+        "auc_top10_std": 0.013671343105962545
+      },
+      "poma_mlm": {
+        "auc_top10": 0.9147127612403119,
+        "final_top10": 1.0,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 970.3333333333334,
+        "auc_top10_std": 0.012622722546503179
+      },
+      "poma_rank": {
+        "auc_top10": 0.9208033354973603,
+        "final_top10": 1.0,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 704.3333333333334,
+        "auc_top10_std": 0.008045183938164356
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.889473770012957,
+        "final_top10": 0.9791924145185494,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 909.0,
+        "auc_top10_std": 0.025773333129063693
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.9224644268504593,
+        "final_top10": 1.0,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 978.6666666666666,
+        "auc_top10_std": 0.010435271074554501
+      },
+      "regression_transformer": {
+        "auc_top10": 0.9179,
+        "auc_top10_std": 0.0112,
+        "final_top10": 0.995,
+        "final_top1": 1.0,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "median1": {
+      "reinvent": {
+        "auc_top10": 0.356,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.294,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.301,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.24118352266064103,
+        "final_top10": 0.27202765208431906,
+        "final_top1": 0.2824029631357909,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.009533155628691364
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.2598624862917983,
+        "final_top10": 0.2823119898020175,
+        "final_top1": 0.28557015120126655,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.01868372874132835
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.2680961946704042,
+        "final_top10": 0.2978886900780599,
+        "final_top1": 0.320606890171423,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.019308840610074332
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.27580754760321174,
+        "final_top10": 0.3003471721277971,
+        "final_top1": 0.3070130445942311,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.018313271298133618
+      },
+      "poma_mlm": {
+        "auc_top10": 0.27563902654745565,
+        "final_top10": 0.30532941338098957,
+        "final_top1": 0.320473856340404,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.018323654681169428
+      },
+      "poma_rank": {
+        "auc_top10": 0.28320081946297293,
+        "final_top10": 0.3200669094533261,
+        "final_top1": 0.33416030978065825,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.006505600741785075
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.30290893258157753,
+        "final_top10": 0.3404674200360274,
+        "final_top1": 0.34522069239532643,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.015242831146006925
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.3297877389339836,
+        "final_top10": 0.3574558469267048,
+        "final_top1": 0.362887085814609,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.04611099716471384
+      },
+      "regression_transformer": {
+        "auc_top10": 0.2728,
+        "auc_top10_std": 0.0193,
+        "final_top10": 0.3008,
+        "final_top1": 0.3163,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "median2": {
+      "reinvent": {
+        "auc_top10": 0.276,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.273,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.297,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.21791768942963277,
+        "final_top10": 0.2376432206873594,
+        "final_top1": 0.2468676907482064,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.0031130626721323066
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.25034517054023675,
+        "final_top10": 0.2798992778286393,
+        "final_top1": 0.28762179530582915,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.010646318504925274
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.24447498817324206,
+        "final_top10": 0.2778487512006857,
+        "final_top1": 0.2809620468092166,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.01113404906542891
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.25178009746760127,
+        "final_top10": 0.27732099946715155,
+        "final_top1": 0.28612318855536745,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.01497971320940706
+      },
+      "poma_mlm": {
+        "auc_top10": 0.24674469817334443,
+        "final_top10": 0.27975840442510264,
+        "final_top1": 0.28644518929974044,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.010832828479229539
+      },
+      "poma_rank": {
+        "auc_top10": 0.2422765900543409,
+        "final_top10": 0.2721652199240641,
+        "final_top1": 0.27913437038423755,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.013794465217646759
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.3093194456319404,
+        "final_top10": 0.3484883806286549,
+        "final_top1": 0.3547180909834941,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.009200794749607109
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.31323020492781894,
+        "final_top10": 0.3451011749509843,
+        "final_top1": 0.35125877809126976,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.012116899682946297
+      },
+      "regression_transformer": {
+        "auc_top10": 0.249,
+        "auc_top10_std": 0.0111,
+        "final_top10": 0.2794,
+        "final_top1": 0.2851,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "mestranol_similarity": {
+      "reinvent": {
+        "auc_top10": 0.618,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.579,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.627,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.3375943677181748,
+        "final_top10": 0.39627746040088024,
+        "final_top1": 0.4115826555266604,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.05988527407883798
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.44052052869934993,
+        "final_top10": 0.5088604369131454,
+        "final_top1": 0.5285634118967453,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.05131099915341656
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.4696387673078482,
+        "final_top10": 0.573406661032518,
+        "final_top1": 0.6134914395527603,
+        "validity": 1.0,
+        "uniqueness": 0.9934640522875817,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.03131232822555773
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.4765498068003995,
+        "final_top10": 0.5659014580108713,
+        "final_top1": 0.5951544730280363,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.03577125291325973
+      },
+      "poma_mlm": {
+        "auc_top10": 0.43316870824975534,
+        "final_top10": 0.5109205417048536,
+        "final_top1": 0.533467202141901,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.059703025215365725
+      },
+      "poma_rank": {
+        "auc_top10": 0.43712451264399665,
+        "final_top10": 0.5209919632811347,
+        "final_top1": 0.5577253318481389,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.02418609956611524
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.4682317603604833,
+        "final_top10": 0.5514965932786754,
+        "final_top1": 0.5572057687257116,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.05155642884490564
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.5153213785033303,
+        "final_top10": 0.5834530255649791,
+        "final_top1": 0.5889566648041225,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.04305978765298925
+      },
+      "regression_transformer": {
+        "auc_top10": 0.4739,
+        "auc_top10_std": 0.0313,
+        "final_top10": 0.5718,
+        "final_top1": 0.607,
+        "validity": 1.0,
+        "uniqueness": 0.9935
+      }
+    },
+    "osimertinib_mpo": {
+      "reinvent": {
+        "auc_top10": 0.806,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.799,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.787,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.6512981738847317,
+        "final_top10": 0.691337386088935,
+        "final_top1": 0.696879614311086,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.010709669166803642
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.6791607314172552,
+        "final_top10": 0.7156294484403704,
+        "final_top1": 0.7232896223826154,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.018582284145746957
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.6618861633402592,
+        "final_top10": 0.7007132372274808,
+        "final_top1": 0.7069951363127503,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.008608557250339714
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.669875492039547,
+        "final_top10": 0.7117354062869049,
+        "final_top1": 0.7213474227296749,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.002435461989220209
+      },
+      "poma_mlm": {
+        "auc_top10": 0.6754064422485196,
+        "final_top10": 0.7117702835802868,
+        "final_top1": 0.719207919351993,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.006366404590199213
+      },
+      "poma_rank": {
+        "auc_top10": 0.6774383960029642,
+        "final_top10": 0.7175068044902492,
+        "final_top1": 0.7268393698100373,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.003426353708272623
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.6472611200632828,
+        "final_top10": 0.6935406399089775,
+        "final_top1": 0.706347328027331,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.005668593673545587
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.6806862630072629,
+        "final_top10": 0.7150470886669392,
+        "final_top1": 0.7211870166951336,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.008732530846265586
+      },
+      "regression_transformer": {
+        "auc_top10": 0.6667,
+        "auc_top10_std": 0.0086,
+        "final_top10": 0.7075,
+        "final_top1": 0.7153,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "perindopril_mpo": {
+      "reinvent": {
+        "auc_top10": 0.537,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.538,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.493,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.5132489453510342,
+        "final_top10": 0.5475828843671992,
+        "final_top1": 0.5561781531901141,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.018203616599212154
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.5771788638295362,
+        "final_top10": 0.636964196853347,
+        "final_top1": 0.6445573415648166,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.03896657424871566
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.5643660997516697,
+        "final_top10": 0.6144056480850691,
+        "final_top1": 0.6205496219205635,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.01772315206155486
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.5565476407705076,
+        "final_top10": 0.6093696606999474,
+        "final_top1": 0.6134819244204192,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.0035050164523697364
+      },
+      "poma_mlm": {
+        "auc_top10": 0.5599431835703441,
+        "final_top10": 0.6096543387649235,
+        "final_top1": 0.6213705867472189,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.02133999915569207
+      },
+      "poma_rank": {
+        "auc_top10": 0.5716821585557511,
+        "final_top10": 0.6269799075682138,
+        "final_top1": 0.6334419575869149,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.02757591197104206
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.5797102825736684,
+        "final_top10": 0.666778945245564,
+        "final_top1": 0.6789531727938832,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.0048582294777296565
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.6528714949402761,
+        "final_top10": 0.7524996390839891,
+        "final_top1": 0.7671708595345713,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 6175.0,
+        "auc_top10_std": 0.035591830794915555
+      },
+      "regression_transformer": {
+        "auc_top10": 0.562,
+        "auc_top10_std": 0.0177,
+        "final_top10": 0.6139,
+        "final_top1": 0.6192,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "ranolazine_mpo": {
+      "reinvent": {
+        "auc_top10": 0.76,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.728,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.735,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.6801936983572636,
+        "final_top10": 0.7500065796575077,
+        "final_top1": 0.7588960311666381,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.022108566412661255
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.7275332647143854,
+        "final_top10": 0.7924222027992517,
+        "final_top1": 0.7973458672696997,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 5425.0,
+        "auc_top10_std": 0.019987897993728163
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.7232826845128981,
+        "final_top10": 0.7899789218531859,
+        "final_top1": 0.7953482170766014,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 3585.0,
+        "auc_top10_std": 0.0410378689529638
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.7354651503669719,
+        "final_top10": 0.7970240964826024,
+        "final_top1": 0.8045408480089425,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 5206.5,
+        "auc_top10_std": 0.020343274022228523
+      },
+      "poma_mlm": {
+        "auc_top10": 0.7290909681930354,
+        "final_top10": 0.7923194897805453,
+        "final_top1": 0.799677343725413,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 5583.5,
+        "auc_top10_std": 0.024471835904164
+      },
+      "poma_rank": {
+        "auc_top10": 0.7193397509329529,
+        "final_top10": 0.7790487264661135,
+        "final_top1": 0.7847590951222339,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 3220.0,
+        "auc_top10_std": 0.03221812868985245
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.7456303498576466,
+        "final_top10": 0.8107192828027437,
+        "final_top1": 0.8214020409880559,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 5370.0,
+        "auc_top10_std": 0.01373512768758325
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.7787185900058304,
+        "final_top10": 0.8521677282090598,
+        "final_top1": 0.8556783527932845,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 3295.3333333333335,
+        "auc_top10_std": 0.018919353558611407
+      },
+      "regression_transformer": {
+        "auc_top10": 0.73,
+        "auc_top10_std": 0.041,
+        "final_top10": 0.7949,
+        "final_top1": 0.8013,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "scaffold_hop": {
+      "reinvent": {
+        "auc_top10": 0.536,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.517,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.548,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.7090368055240948,
+        "final_top10": 0.7418048718850804,
+        "final_top1": 0.7739992517770297,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 5735.0,
+        "auc_top10_std": 0.022926879328516253
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.7461839123527669,
+        "final_top10": 0.8178455657641986,
+        "final_top1": 0.8565085553389647,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 5693.666666666667,
+        "auc_top10_std": 0.014878234411826854
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.774716742935389,
+        "final_top10": 0.8368432103716107,
+        "final_top1": 0.8560460053670481,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 3945.0,
+        "auc_top10_std": 0.0102587986378999
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.7620378661845896,
+        "final_top10": 0.8240743623536612,
+        "final_top1": 0.840542328042328,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 4106.5,
+        "auc_top10_std": 0.02765538712646375
+      },
+      "poma_mlm": {
+        "auc_top10": 0.7646354673632145,
+        "final_top10": 0.827716601276638,
+        "final_top1": 0.8380490752416981,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 6011.333333333333,
+        "auc_top10_std": 0.017906834951405808
+      },
+      "poma_rank": {
+        "auc_top10": 0.7721226641189648,
+        "final_top10": 0.8429312893256112,
+        "final_top1": 0.873376519623284,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 5001.333333333333,
+        "auc_top10_std": 0.017856652002528037
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.8747272257525988,
+        "final_top10": 0.9691015255352294,
+        "final_top1": 0.9765850596359072,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 1611.3333333333333,
+        "auc_top10_std": 0.043381419879025156
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.9049853086223228,
+        "final_top10": 0.9649716688512099,
+        "final_top1": 0.9728103784365127,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 1281.0,
+        "auc_top10_std": 0.012945273672715625
+      },
+      "regression_transformer": {
+        "auc_top10": 0.7702,
+        "auc_top10_std": 0.0103,
+        "final_top10": 0.8329,
+        "final_top1": 0.8509,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "sitagliptin_mpo": {
+      "reinvent": {
+        "auc_top10": 0.021,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.433,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.186,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.5756020994917388,
+        "final_top10": 0.7498535618324086,
+        "final_top1": 0.7609423242437829,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.03996171601882638
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.6360723180666845,
+        "final_top10": 0.7741648157250011,
+        "final_top1": 0.7779198348243881,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 6804.0,
+        "auc_top10_std": 0.0179705613077898
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.709959905285736,
+        "final_top10": 0.880681015857852,
+        "final_top1": 0.8878777840376806,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 4751.333333333333,
+        "auc_top10_std": 0.007419469752844222
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.6589847498291942,
+        "final_top10": 0.8207117962899755,
+        "final_top1": 0.8348702968692265,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 7141.333333333333,
+        "auc_top10_std": 0.027340844616933573
+      },
+      "poma_mlm": {
+        "auc_top10": 0.695957920006217,
+        "final_top10": 0.8454222565341859,
+        "final_top1": 0.8509434097543371,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 5414.666666666667,
+        "auc_top10_std": 0.010866440668355673
+      },
+      "poma_rank": {
+        "auc_top10": 0.7071361530815795,
+        "final_top10": 0.8568394503725933,
+        "final_top1": 0.8695969149885067,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 4347.666666666667,
+        "auc_top10_std": 0.01670401841721873
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.5129910516500588,
+        "final_top10": 0.6812914345209293,
+        "final_top1": 0.7342409257331542,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.04261303387200146
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.6696175714288225,
+        "final_top10": 0.8276659108212202,
+        "final_top1": 0.8338510291754625,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 5132.0,
+        "auc_top10_std": 0.0071690612086967725
+      },
+      "regression_transformer": {
+        "auc_top10": 0.6882,
+        "auc_top10_std": 0.0074,
+        "final_top10": 0.8555,
+        "final_top1": 0.8658,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "thiothixene_rediscovery": {
+      "reinvent": {
+        "auc_top10": 0.534,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.479,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.559,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.28372382947354974,
+        "final_top10": 0.32314924618572055,
+        "final_top1": 0.3335079780900215,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.043129425390986555
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.38778605650799197,
+        "final_top10": 0.4826429226250057,
+        "final_top1": 0.5034151230557927,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.08491120946209392
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.40917877597099245,
+        "final_top10": 0.5216489590697199,
+        "final_top1": 0.5421884882985452,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.018409809049863904
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.36198545688405287,
+        "final_top10": 0.45803564423024684,
+        "final_top1": 0.47427466972516036,
+        "validity": 1.0,
+        "uniqueness": 0.9934640522875817,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.021729827873497594
+      },
+      "poma_mlm": {
+        "auc_top10": 0.3926684777754674,
+        "final_top10": 0.46195195485594603,
+        "final_top1": 0.47671995329570005,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.043842354904914595
+      },
+      "poma_rank": {
+        "auc_top10": 0.3889847305668998,
+        "final_top10": 0.5080551426482132,
+        "final_top1": 0.5212795439249377,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.038677026993704997
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.5007154552997805,
+        "final_top10": 0.6032924740297548,
+        "final_top1": 0.6210545520890348,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.010055809260740713
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.5446979503080192,
+        "final_top10": 0.6194158741530585,
+        "final_top1": 0.6379310344827587,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.013271474324249547
+      },
+      "regression_transformer": {
+        "auc_top10": 0.3891,
+        "auc_top10_std": 0.0184,
+        "final_top10": 0.4948,
+        "final_top1": 0.5134,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "troglitazone_rediscovery": {
+      "reinvent": {
+        "auc_top10": 0.441,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.39,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.41,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.2540082833437332,
+        "final_top10": 0.28366383639765574,
+        "final_top1": 0.29162781943368393,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.011910167532029893
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.3169442799880116,
+        "final_top10": 0.3765197033204501,
+        "final_top1": 0.3855129136174888,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.019505019826173187
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.3525586545438782,
+        "final_top10": 0.4090005695991304,
+        "final_top1": 0.42143614202437735,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.050101444014851636
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.3374203555521847,
+        "final_top10": 0.41427790427913935,
+        "final_top1": 0.4260313537421971,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.05125818183544287
+      },
+      "poma_mlm": {
+        "auc_top10": 0.35222305776512214,
+        "final_top10": 0.42395677696437034,
+        "final_top1": 0.43372855214960476,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.04569950247640099
+      },
+      "poma_rank": {
+        "auc_top10": 0.29880521056603915,
+        "final_top10": 0.3570568164314019,
+        "final_top1": 0.36844646120879815,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.0129555602227812
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.3592383646026638,
+        "final_top10": 0.41286472694874227,
+        "final_top1": 0.41554232804232805,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.02606890943259111
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.39157655051786233,
+        "final_top10": 0.4599906756915515,
+        "final_top1": 0.4632034632034632,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.037222538497377194
+      },
+      "regression_transformer": {
+        "auc_top10": 0.3469,
+        "auc_top10_std": 0.0501,
+        "final_top10": 0.4132,
+        "final_top1": 0.4253,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "valsartan_smarts": {
+      "reinvent": {
+        "auc_top10": 0.178,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.0,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.0,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.0,
+        "final_top10": 0.0,
+        "final_top1": 0.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.0
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.0,
+        "final_top10": 0.0,
+        "final_top1": 0.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.0
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.0,
+        "final_top10": 0.0,
+        "final_top1": 0.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.0
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.0,
+        "final_top10": 0.0,
+        "final_top1": 0.0,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.0
+      },
+      "poma_mlm": {
+        "auc_top10": 0.025061811327801203,
+        "final_top10": 0.24461713846736188,
+        "final_top1": 0.27515931144807043,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 9792.0,
+        "auc_top10_std": 0.035442753477412124
+      },
+      "poma_rank": {
+        "auc_top10": 0.10710474925480062,
+        "final_top10": 0.33310058745908094,
+        "final_top1": 0.333277884154269,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 6801.0,
+        "auc_top10_std": 0.15146898899070868
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.23538322678917867,
+        "final_top10": 0.6647232469667451,
+        "final_top1": 0.666074131975179,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 6449.5,
+        "auc_top10_std": 0.17502280904315945
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.4748304142356572,
+        "final_top10": 0.9912111174282686,
+        "final_top1": 0.9967709714443358,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": 5556.0,
+        "auc_top10_std": 0.28006126284907623
+      },
+      "regression_transformer": {
+        "auc_top10": 0.0012,
+        "auc_top10_std": 0.0,
+        "final_top10": 0.0018,
+        "final_top1": 0.0018,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    },
+    "zaleplon_mpo": {
+      "reinvent": {
+        "auc_top10": 0.358,
+        "source": "published_gao2022"
+      },
+      "graph_ga": {
+        "auc_top10": 0.346,
+        "source": "published_gao2022"
+      },
+      "gp_bo": {
+        "auc_top10": 0.221,
+        "source": "published_gao2022"
+      },
+      "stoned_selfies": {
+        "auc_top10": 0.43178890348849985,
+        "final_top10": 0.4728127709816968,
+        "final_top1": 0.4858283070504173,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.002890440939145594
+      },
+      "selformer_mlm_sampling": {
+        "auc_top10": 0.46487971946141377,
+        "final_top10": 0.5134142198838788,
+        "final_top1": 0.524363424522405,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.02504031400504431
+      },
+      "regress_transformer_token": {
+        "auc_top10": 0.455206185470844,
+        "final_top10": 0.504616245945532,
+        "final_top1": 0.5188549350998757,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.002041094501786609
+      },
+      "mse_language_surrogate": {
+        "auc_top10": 0.46505748484545323,
+        "final_top10": 0.5178892313660671,
+        "final_top1": 0.5313134979090394,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.005583441523614692
+      },
+      "poma_mlm": {
+        "auc_top10": 0.4560057171534002,
+        "final_top10": 0.4964859384720462,
+        "final_top1": 0.5084594298893998,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.004734998376125886
+      },
+      "poma_rank": {
+        "auc_top10": 0.44991861246447523,
+        "final_top10": 0.4919157922051644,
+        "final_top1": 0.5046931210546322,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.0014289840324621475
+      },
+      "graph_ga_live": {
+        "auc_top10": 0.44168076725635536,
+        "final_top10": 0.5170505515120848,
+        "final_top1": 0.5592771666310885,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.014552821917405746
+      },
+      "graph_ga_poma_rank": {
+        "auc_top10": 0.506011072825291,
+        "final_top10": 0.5735044771632253,
+        "final_top1": 0.5884580106741358,
+        "validity": 1.0,
+        "uniqueness": 1.0,
+        "calls_to_threshold": NaN,
+        "auc_top10_std": 0.016427010706246796
+      },
+      "regression_transformer": {
+        "auc_top10": 0.4608,
+        "auc_top10_std": 0.002,
+        "final_top10": 0.5124,
+        "final_top1": 0.5263,
+        "validity": 1.0,
+        "uniqueness": 1.0
+      }
+    }
+  }
+}
