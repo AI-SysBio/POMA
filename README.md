@@ -12,13 +12,33 @@
 
 **POMA** (*Probabilistic Output-Space Multimodal Alignment*) generalizes the conditional likelihood objective underlying masked language modeling (MLM) to native continuous biological measurements. Rather than replacing calibrated sequence likelihoods with pointwise MSE regression, numerical tokenization, or representation-only latent projections, POMA equips pretrained discrete and continuous biological foundation models with **structured predictive densities in their native output spaces**, connected through **unit-invariant, context-matched likelihood-ratio alignment**.
 
-Because one learned statistical object preserves calibrated densities directly over native observables, **a single trained POMA checkpoint** exposes six unified capabilities without task-specific retraining:
-- **Probabilistic Adaptation & Uncertainty Quantification** across nine structured output families (`LowRankMVN`, heavy-tailed `LowRankMVT`, multimodal `CoupledGMM`, zero-inflated `HurdleContinuous`, `CoupledTobit`, `BandedLowRank`, `Gaussian`, `Kumaraswamy`, `ZINB`);
-- **Zero-Retraining Analytical Conditional Inference** via exact Woodbury/Schur conditioning (`76×–752×` per-update speedup on frozen `scGPT`, `>2,800×` vs. `117M DreaMS` re-encoding, `6.4×10⁻⁶` sequential-vs-joint Bayesian coherence);
-- **Shortcut-Resistant Cross-Modal Alignment** via context-matched mixture-reference likelihood ratios and adaptive bidirectional weighting;
+Because one learned statistical object preserves calibrated densities directly over native observables, **the same probabilistic interface** supports:
+- **Probabilistic Adaptation & Uncertainty Quantification** across nine structured output density families (`LowRankMVN`, heavy-tailed `LowRankMVT`, multimodal `CoupledGMM`, zero-inflated `HurdleContinuous`, `CoupledTobit`, `BandedLowRank`, `Gaussian`, `Kumaraswamy`, `ZINB`);
+- **Multimodal Output-Space Alignment** via reference-centered and context-matched mixture-reference likelihood ratios, adaptive bidirectional weighting, and optional contrastive supervision;
+- **Zero-Retraining Analytical Conditional Inference** via exact Woodbury/Schur conditioning (`76.5×–751.8×` per-update speedup on frozen `scGPT`, `3.85×–3.98×` cumulative over 4 rounds, with sequential-vs-joint numerical coherence);
 - **Continuous & Cross-Modal Dependency Maps** extracting exact Woodbury precision / partial-correlation matrices and cross-modal KL perturbation maps;
-- **Bayesian Epistemic Closure & Experimental Design** (`POMA-Laplace`, Rao-Blackwellized joint feasibility, and cost-budgeted `EVSI/cost` acquisition);
+- **Bayesian Epistemic Closure & Experimental Design** (`POMA-Laplace`, Rao-Blackwellized joint feasibility, and cost-budgeted `EVSI/cost` & `VOI/cost` acquisition);
 - **Exact-Target Property-Conditioned Generation** (`Exact Local MH`, `Factor-Augmented MH`, and `Coordinate Gibbs`) preserving $\pi_\beta(x) \propto p_0(x)\exp(\beta U(x))$.
+
+---
+
+## Core Experimental Validation
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AI-SysBio/POMA/main/figures/POMA_Figure2.png" width="96%" alt="Core experimental validation of POMA across scGPT adaptation, MassSpecGym alignment, unified ChemBERTa-DreaMS checkpoint, and mask-matched conditioning"/>
+</p>
+
+| Evaluation Pillar | Benchmark & Protocol | POMA Result | Key Reference Baseline |
+| :--- | :--- | :--- | :--- |
+| **Probabilistic Adaptation** | Frozen `scGPT`, unseen Site 4 BMMC (32 masked genes, 3 seeds) | **Coupled POMA: `0.088` J-NLL**, `0.245` CRPS, `0.325` MAE, `95.5%` Cov95 | Frozen mean + heterosc. var (`0.128` J-NLL) / global var (`4.033`) |
+| **Native Output-Space Alignment** | `MassSpecGym` (500 unique test molecules, 5 seeds, `ChemBERTa` $\leftrightarrow$ MS Transformer) | **Adaptive Bidir. POMA: `30.3%` Hit@1**, `0.432` MRR (`+19.9 pp` vs. CLIP, 95% CI `[16.4, 23.6]`) | Latent CLIP (`10.4%` H@1), MLM + Latent InfoNCE (`8.6%`), Uncentered LL (`2.8%`) |
+| **Context-Matched Alignment** | `ChemBERTa-77M` $\leftrightarrow$ `DreaMS-117M` (300 fresh unique molecules, 3 seeds) | **Context-matched InfoNCE: `36.6%` Hit@1**, `57.0%` Hit@5, `0.464` MRR, `+0.090` global pair gain (`[0.055, 0.124]`) | Conventional output InfoNCE (`12.2%` H@1, `0.222` MRR); within-formula gain remains modest (`+0.006`) |
+| **Unified Single Checkpoint** | Same `ChemBERTa-77M` $\leftrightarrow$ `DreaMS-117M` checkpoint across all tasks (200 unique molecules, 3 seeds) | **Output contrast:** `26.7%` H@1, **`0.572` Spec. NLL**, `95.3%` Cond. Cov95; **Latent contrast:** **`35.2%` H@1**, `+0.194` pair gain, `0.591` NLL | Masked likelihood only (`12.3%` H@1, `0.618` NLL, `+0.029` pair gain) |
+| **Analytical Conditioning** | Mask-matched frozen `scGPT` (`0% -> 75%` revealed, 3 seeds) | **Analytical Schur:** `-0.784` NLL, `0.160` MAE, **`76.5× / 453.2× / 751.8×`** per-update speedup (`B=1/32/128`) | Mask-matched neural reconditioning (`-0.779` NLL, `0.166` MAE); on `QM9S`, mask-specialized nonlinear MLPs remain more accurate (`0.345` vs. `1.129` NLL) |
+| **Multi-Domain Breadth** | `GDPa1` (4-shot), 27 `MTLMPO` proteins, `QM9S`, `MassSpecGym`, `CITE-seq`, `lentiMPRA` | `1.596` NLL (`6.7 ms`), `0.159` Joint Brier, `-0.430` `QM9S` J-NLL, `0.134` Tobit NLL, `0.854` `CITE-seq` J-NLL, `0.222` `lentiMPRA` J-NLL | `NTK-BLL` (`1.606`, `69 ms`), `5×` Ensemble (`0.166` Brier, `1.150` J-NLL), `totalVI`-style cVAE (`0.993`), Indep. Gauss (`1.068`) |
+| **Discovery & Generation** | `AIntibody` screening, 23 `PMO` tasks, 5 `FLAb` libraries, 256-state exact MH | **`0.692`** leads/100u (`EVSI/cost`), **`0.681`** PMO top-10 AUC (`22/23` tasks), **`30.2%`** `FLAb` hit rate, **`0.307`** Factor-Aug. MH TV | `MOGP-cKG` (`0.546`), `Graph GA` (`0.628`), `MOGP`/`BOAT` (`26.1%`/`25.1%`), Uncorrected Gibbs (`0.492` TV) |
+
+Complete benchmark tables, statistical significance intervals, and failure-mode analyses are provided in [`manuscript/POMA_manuscript.pdf`](manuscript/POMA_manuscript.pdf) and [`results/BENCHMARK_RESULTS_SUMMARY.md`](results/BENCHMARK_RESULTS_SUMMARY.md).
 
 ---
 
@@ -26,29 +46,37 @@ Because one learned statistical object preserves calibrated densities directly o
 
 ```text
 POMA/
-├── src/poma/                            # Modular Python library (`pip install -e .`)
+├── src/poma/                            # Modular Python library (`pip install poma-bio` / `pip install -e .`)
+│   ├── __init__.py                      # Clean top-level exports (`POMA`, `CrossModalPOMA`, `BayesianPOMA`, ...)
 │   ├── backbones.py                     # Universal wrappers for discrete (HF MLM) & continuous (DreaMS, scGPT, custom) BioFMs
 │   ├── model.py                         # Unified `POMA` (9 density families + Schur conditioning) & `CrossModalPOMA`
 │   ├── bayesian.py                      # `BayesianPOMA` (last-layer Laplace, uncertainty decomposition, joint feasibility, EVSI/cost)
 │   ├── dependency.py                    # `DependencyMapper` (Woodbury precision/partial-corr & cross-modal KL maps)
 │   ├── generation.py                    # `POMAGenerator` (Exact Local MH & Coordinate Gibbs sequence design)
 │   ├── logica_bridge.py                 # Drop-in `LogiCAPOMABridge` for AI-SysBio/LogiCA backbones
-│   └── models/                          # Core density heads, spectral heads, bioFM alignment blocks & losses
+│   ├── config.py                        # Benchmark & path configuration loader
+│   ├── models/                          # Core density heads, spectral heads, bioFM alignment blocks & losses
+│   ├── data/                            # Public dataset fetchers, coordinate transforms & PMO oracle wrappers
+│   └── metrics/                         # Proper scoring rules, calibration, retrieval & ranking evaluators
+├── configs/
+│   └── poma_benchmark.yaml              # Shared benchmark configuration & oracle definitions
 ├── example/                             # Quickstart + all manuscript reproduction scripts (Main & Supp. E1–E15)
 │   ├── quickstart.py                    # End-to-end runnable showcase of all 6 POMA capabilities
 │   ├── README.md                        # Complete mapping from manuscript tables/experiments to scripts
 │   └── 01_download_datasets.py .. 53_run_e15_unified_checkpoint.py
-├── manuscript/                          # Latest manuscript PDF, LaTeX source & publication figures
-│   ├── POMA_manuscript.pdf              # Full compiled manuscript + supplementary
+├── manuscript/                          # Latest compiled manuscript PDF, standalone LaTeX source & figures
+│   ├── POMA_manuscript.pdf              # Full compiled manuscript + supplementary (106 pages)
 │   ├── main.tex                         # Standalone LaTeX source
+│   ├── iclr2027_conference.sty          # Style file for standalone compilation
 │   └── figures/                         # POMA_Figure1.pdf, POMA_Figure2.pdf, POMA_FigureS1.pdf
-├── lean/                                # Complete Lean 4 formalization (130/130 theorems, 0 sorries)
+├── lean/                                # Machine-checked Lean 4 formalization (130/130 theorems, 0 sorries)
 │   ├── Poma.lean                        # Root Lean 4 library entry point
 │   ├── AxiomCheck.lean                  # Machine-checked axiom audit
-│   └── Poma/                            # Formal proofs of invariance, Schur coherence, Laplace, EVSI & MH theorems
+│   ├── README.md                        # Theorem-to-manuscript index & build instructions
+│   └── Poma/                            # Basic, Jacobian, Woodbury, BayesClosure, Decision, Sampling, Certificates
 ├── figures/                             # Top-level rendered figures (POMA_Figure1.png, POMA_Figure2.png)
-├── results/                             # Aggregated benchmark tables & audit summaries
-└── tests/                               # Unit test suite covering the library API, heads, Bayes & samplers
+├── results/                             # Aggregated benchmark JSONs, data audits & summary tables
+└── tests/                               # 59-test unit suite covering the library API, heads, Bayes & samplers
 ```
 
 ---
@@ -98,7 +126,7 @@ mol_fm = DiscreteBackbone.from_pretrained("DeepChem/ChemBERTa-77M-MLM", freeze=T
 spec_fm = ContinuousBackbone.from_dreams(num_tokens=8, freeze=True)
 # scgpt_fm, gene_vocab = ContinuousBackbone.from_scgpt(freeze=True)
 
-# Cross-modal output-space alignment with shortcut-resistant context-matched PMI (E12)
+# Cross-modal output-space alignment with shortcut-resistant context-matched PMI
 aligner = CrossModalPOMA(
     primary_dim=mol_fm.hidden_dim,
     partner_dim=spec_fm.hidden_dim,
@@ -140,8 +168,12 @@ from poma import BayesianPOMA, DependencyMapper, POMAGenerator
 bayes = BayesianPOMA(model, prior_precision=3.0).fit(h, y, obs_mask=obs_mask)
 unc = bayes.decompose_uncertainty(h[:4])    # aleatoric_var, epistemic_var, total_var
 feas = bayes.joint_feasibility(h[:4], lower=torch.full((6,), -1.0), upper=torch.full((6,), 1.0))
-evsi = bayes.evsi_per_cost(h[:4], lower=torch.full((6,), -1.0), upper=torch.full((6,), 1.0),
-                           assay_costs=torch.tensor([10., 8., 1., 1., 2., 2.]))
+evsi = bayes.evsi_per_cost(
+    h[:4],
+    lower=torch.full((6,), -1.0),
+    upper=torch.full((6,), 1.0),
+    assay_costs=torch.tensor([10.0, 8.0, 1.0, 1.0, 2.0, 2.0]),
+)
 
 # Continuous covariance, correlation, exact Woodbury precision & partial-correlation dependency maps
 dep = DependencyMapper.continuous_dependency_map(model, h[:2])
@@ -154,10 +186,10 @@ gen_out = generator.sample_exact_local_mh(init_seq="ACDEFGH", editable_positions
 
 ---
 
-## Manuscript Reproduction (`example/`) & Lean 4 Formalization (`lean/`)
+## Manuscript Reproduction (`example/`) & Formal Verification (`lean/`)
 
-- **Reproducing Manuscript Results:** See [`example/README.md`](example/README.md) for the complete index of all 63 scripts reproducing every main-text benchmark and supplementary validation experiment (**E1–E15**), including large-scale `ChemBERTa-77M` $\leftrightarrow$ `117M DreaMS` alignment, 500-unique-molecule retrieval, shortcut-resistant context-matched alignment, representation leakage audits, mask-matched neural vs. analytical Schur conditioning, and unified single-checkpoint evaluation.
-- **Machine-Checked Formalization (`lean/`):** All mathematical statements in the manuscript—likelihood-ratio unit invariance, Woodbury/Schur sequential-vs-joint coherence, Laplace epistemic closure, decision-aware acquisition bounds, and exact MH stationary invariance—are formally verified in Lean 4 (**130/130 theorems, zero `sorry`s**; see [`lean/README.md`](lean/README.md)).
+- **Reproducing Manuscript Results:** See [`example/README.md`](example/README.md) for the complete index of all scripts reproducing every main-text benchmark and supplementary validation experiment (**E1–E15**), including calibration-matched `scGPT` adaptation, 500-unique-molecule `MassSpecGym` retrieval, context-matched `ChemBERTa-77M` $\leftrightarrow$ `DreaMS-117M` alignment, representation leakage audits, mask-matched neural vs. analytical Schur conditioning, and unified single-checkpoint evaluation.
+- **Lean 4 Formalization:** All mathematical statements in the manuscript—likelihood-ratio coordinate invariance, Woodbury/Schur sequential-vs-joint coherence, Laplace epistemic closure, decision-specific acquisition bounds, and exact MH stationary invariance—are formally verified in Lean 4 (**130/130 theorems, zero `sorry`s**; see [`lean/README.md`](lean/README.md)).
 
 ---
 
