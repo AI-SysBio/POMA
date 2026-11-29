@@ -75,11 +75,7 @@ POMA/
 │   ├── main.tex                         # Standalone LaTeX source
 │   ├── iclr2027_conference.sty          # Style file for standalone compilation
 │   └── figures/                         # POMA_Figure1.pdf, POMA_Figure2.pdf, POMA_FigureS1.pdf
-├── lean/                                # Machine-checked Lean 4 formalization (130/130 theorems, 0 sorries)
-│   ├── Poma.lean                        # Root Lean 4 library entry point
-│   ├── AxiomCheck.lean                  # Machine-checked axiom audit
-│   ├── README.md                        # Theorem-to-manuscript index & build instructions
-│   └── Poma/                            # Basic, Jacobian, Woodbury, BayesClosure, Decision, Sampling, Certificates
+├── lean/                                # Lean 4 formalization of the manuscript theorems (see `lean/README.md`)
 ├── figures/                             # Top-level rendered figures (POMA_Figure1.png, POMA_Figure2.png, POMA_FigureS1.png)
 ├── results/                             # Aggregated benchmark JSONs, data audits & summary tables
 └── tests/                               # 59-test unit suite covering the library API, heads, Bayes & samplers
@@ -195,7 +191,7 @@ gen_out = generator.sample_exact_local_mh(init_seq="ACDEFGH", editable_positions
 ## Manuscript Reproduction (`example/`) & Formal Verification (`lean/`)
 
 - **Reproducing Manuscript Results:** See [`example/README.md`](example/README.md) for the complete index of all scripts reproducing every main-text benchmark and supplementary validation experiment (**E1–E15**), including calibration-matched `scGPT` adaptation, 500-unique-molecule `MassSpecGym` retrieval, context-matched `ChemBERTa-77M` $\leftrightarrow$ `DreaMS-117M` alignment, representation leakage audits, mask-matched neural vs. analytical Schur conditioning, and unified single-checkpoint evaluation.
-- **Lean 4 Formalization:** All mathematical statements in the manuscript—likelihood-ratio coordinate invariance, Woodbury/Schur sequential-vs-joint coherence, Laplace epistemic closure, decision-specific acquisition bounds, and exact MH stationary invariance—are formally verified in Lean 4 (**130/130 theorems, zero `sorry`s**; see [`lean/README.md`](lean/README.md)).
+- **Lean 4 Formalization:** Complete machine-checked proofs of the manuscript's theoretical statements and reusable Mathlib extensions are provided in [`lean/`](lean/README.md).
 
 ---
 
