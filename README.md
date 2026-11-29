@@ -40,6 +40,12 @@ Because one learned statistical object preserves calibrated densities directly o
 
 Complete benchmark tables, statistical significance intervals, and failure-mode analyses are provided in [`manuscript/POMA_manuscript.pdf`](manuscript/POMA_manuscript.pdf) and [`results/BENCHMARK_RESULTS_SUMMARY.md`](results/BENCHMARK_RESULTS_SUMMARY.md).
 
+### Biological Applications Across Domains
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AI-SysBio/POMA/main/figures/POMA_FigureS1.png" width="96%" alt="Biological applications of POMA across spectroscopy, 27 protein systems, CITE-seq multi-omics, dependency maps, regulatory genomics, antibody transfer, FLAb design, PMO molecular optimization, and Bayesian experimental screening"/>
+</p>
+
 ---
 
 ## Repository Structure
@@ -74,7 +80,7 @@ POMA/
 │   ├── AxiomCheck.lean                  # Machine-checked axiom audit
 │   ├── README.md                        # Theorem-to-manuscript index & build instructions
 │   └── Poma/                            # Basic, Jacobian, Woodbury, BayesClosure, Decision, Sampling, Certificates
-├── figures/                             # Top-level rendered figures (POMA_Figure1.png, POMA_Figure2.png)
+├── figures/                             # Top-level rendered figures (POMA_Figure1.png, POMA_Figure2.png, POMA_FigureS1.png)
 ├── results/                             # Aggregated benchmark JSONs, data audits & summary tables
 └── tests/                               # 59-test unit suite covering the library API, heads, Bayes & samplers
 ```
