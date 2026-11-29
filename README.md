@@ -1,6 +1,6 @@
 # POMA: Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models
 
-[![PyPI](https://img.shields.io/pypi/v/poma-bio.svg)](https://pypi.org/project/poma-bio/)
+[![PyPI](https://img.shields.io/badge/PyPI-poma--bio%20v1.0.0-3775A9.svg)](https://pypi.org/project/poma-bio/)
 [![Manuscript](https://img.shields.io/badge/Manuscript-PDF-red.svg)](https://github.com/AI-SysBio/POMA/blob/main/manuscript/POMA_manuscript.pdf)
 [![Companion: LogiCA](https://img.shields.io/badge/LogiCA-AI--SysBio%2FLogiCA-purple.svg)](https://github.com/AI-SysBio/LogiCA)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://github.com/AI-SysBio/POMA/blob/main/pyproject.toml)
