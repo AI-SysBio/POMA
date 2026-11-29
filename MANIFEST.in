@@ -1,0 +1,10 @@
+include LICENSE README.md pyproject.toml CITATION.cff
+recursive-include src/poma *.py
+recursive-include configs *.yaml *.yml
+prune manuscript
+prune figures
+prune lean
+prune results
+prune example
+prune tests
+global-exclude __pycache__ *.py[cod]

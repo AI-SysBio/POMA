@@ -1,14 +1,15 @@
 # POMA: Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models
 
-[![Manuscript](https://img.shields.io/badge/Manuscript-PDF-red.svg)](manuscript/POMA_manuscript.pdf)
-[![Lean 4](https://img.shields.io/badge/Lean%204-130%2F130%20theorems%20%C2%B7%200%20sorries-blueviolet.svg)](lean/README.md)
+[![PyPI](https://img.shields.io/pypi/v/poma-bio.svg)](https://pypi.org/project/poma-bio/)
+[![Manuscript](https://img.shields.io/badge/Manuscript-PDF-red.svg)](https://github.com/AI-SysBio/POMA/blob/main/manuscript/POMA_manuscript.pdf)
+[![Lean 4](https://img.shields.io/badge/Lean%204-130%2F130%20theorems%20%C2%B7%200%20sorries-blueviolet.svg)](https://github.com/AI-SysBio/POMA/blob/main/lean/README.md)
 [![Companion: LogiCA](https://img.shields.io/badge/LogiCA-AI--SysBio%2FLogiCA-purple.svg)](https://github.com/AI-SysBio/LogiCA)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://github.com/AI-SysBio/POMA/blob/main/pyproject.toml)
 [![PyTorch 2.1+](https://img.shields.io/badge/PyTorch-2.1%2B-ee4c2c.svg)](https://pytorch.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/AI-SysBio/POMA/blob/main/LICENSE)
 
 <p align="center">
-  <img src="figures/POMA_Figure1.png" width="96%" alt="POMA: Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models"/>
+  <img src="https://raw.githubusercontent.com/AI-SysBio/POMA/main/figures/POMA_Figure1.png" width="96%" alt="POMA: Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models"/>
 </p>
 
 **POMA** (*Probabilistic Output-Space Multimodal Alignment*) generalizes the conditional likelihood objective underlying masked language modeling (MLM) to native continuous biological measurements. Rather than replacing calibrated sequence likelihoods with pointwise MSE regression, numerical tokenization, or representation-only latent projections, POMA equips pretrained discrete and continuous biological foundation models with **structured predictive densities in their native output spaces**, connected through **unit-invariant, context-matched likelihood-ratio alignment**.
@@ -56,20 +57,23 @@ POMA/
 
 ## Installation
 
-Python 3.10 or later is recommended. Clone the repository and install `poma` in editable mode:
+Python 3.10 or later is recommended. Install directly from PyPI:
+
+```bash
+# Core library (`import poma`)
+pip install poma-bio
+
+# With chemistry (RDKit + SELFIES), single-cell (anndata), antibody (AbLang2), or all extras
+pip install "poma-bio[chem]"
+pip install "poma-bio[all]"
+```
+
+Or install from source in editable mode:
 
 ```bash
 git clone https://github.com/AI-SysBio/POMA.git
 cd POMA
-
-# Core library
-pip install -e .
-
-# Full extras (RDKit, Hugging Face BioFMs, single-cell anndata, pytest)
 pip install -e ".[all]"
-
-# Optional: couple directly with AI-SysBio/LogiCA
-pip install -e ".[logica]"
 
 # Run the unit test suite & end-to-end quickstart
 pytest tests/ -v
