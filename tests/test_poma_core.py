@@ -217,11 +217,9 @@ def test_poma_architectures_and_pmo_oracles() -> None:
 
     all_pmo_oracles = load_config()["pmo"]["oracles"]
     assert len(all_pmo_oracles) == 23
-    has_ml_pickles = (suite.pmo_raw_dir / "drd2_current.pkl").exists()
-    ml_oracles = {"drd2", "gsk3b", "jnk3"}
     probe_smiles = ["CC(=O)Oc1ccccc1C(=O)O", "O=C(CCCN1CCC(O)(c2ccc(Cl)cc2)CC1)c1ccc(F)cc1"]
     for oracle_name in all_pmo_oracles:
-        if oracle_name in ml_oracles and not has_ml_pickles:
+        if oracle_name in ("drd2", "gsk3b", "jnk3") and not (suite.pmo_raw_dir / "drd2_current.pkl").exists():
             continue
         ev = PMOBudgetEvaluator(suite, oracle_name, budget=10)
         vals = ev.evaluate_batch(probe_smiles)

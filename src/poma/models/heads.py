@@ -346,6 +346,8 @@ class LowRankMVNDensityHead(nn.Module):
             obs_mask = obs_mask.bool()
 
         mask_f = obs_mask.to(h.dtype)
+        target = target.to(h.dtype)
+        target = target.to(h.dtype)
         safe_target = torch.where(obs_mask, target, mu)
         diff = (safe_target - mu) * mask_f  # (B, K)
         inv_d = mask_f / diag_var  # (B, K), zero on unobserved coordinates
@@ -356,15 +358,16 @@ class LowRankMVNDensityHead(nn.Module):
         eye_r = torch.eye(r_dim, device=h.device, dtype=h.dtype).unsqueeze(0).expand(bsz, -1, -1)
         cap = eye_r + torch.bmm(u_masked.transpose(1, 2), d_inv_u)  # (B, r, r)
 
-        chol = torch.linalg.cholesky(cap)
-        logdet_cap = 2.0 * torch.diagonal(chol, dim1=-2, dim2=-1).log().sum(dim=-1)
+        cap_f = cap.float()
+        chol = torch.linalg.cholesky(cap_f)
+        logdet_cap = 2.0 * torch.diagonal(chol, dim1=-2, dim2=-1).log().sum(dim=-1).to(h.dtype)
         logdet_d = (torch.log(diag_var) * mask_f).sum(dim=-1)
         logdet_sigma = logdet_d + logdet_cap
 
         # Quadratic form: diff^T (D^{-1} - D^{-1} U C^{-1} U^T D^{-1}) diff
         quad_d = (diff.pow(2) * inv_d).sum(dim=-1)
         proj = torch.bmm(d_inv_u.transpose(1, 2), diff.unsqueeze(-1))  # (B, r, 1)
-        solved = torch.cholesky_solve(proj, chol)                      # (B, r, 1)
+        solved = torch.cholesky_solve(proj.float(), chol).to(h.dtype)  # (B, r, 1)
         quad_lowrank = (proj * solved).sum(dim=(1, 2))
         mahal = torch.clamp(quad_d - quad_lowrank, min=0.0)
 
@@ -394,6 +397,7 @@ class LowRankMVNDensityHead(nn.Module):
         obs_mask = observed_mask.bool()
         mask_f = obs_mask.to(h.dtype)
 
+        observed_values = observed_values.to(h.dtype)
         safe_obs = torch.where(obs_mask, observed_values, mu)
         diff = (safe_obs - mu) * mask_f
         inv_d = mask_f / diag_var
@@ -402,14 +406,15 @@ class LowRankMVNDensityHead(nn.Module):
         d_inv_u = u * inv_d.unsqueeze(-1)
         eye_r = torch.eye(r_dim, device=h.device, dtype=h.dtype).unsqueeze(0).expand(bsz, -1, -1)
         cap = eye_r + torch.bmm(u_masked.transpose(1, 2), d_inv_u)
-        chol = torch.linalg.cholesky(cap)
+        cap_f = cap.float()
+        chol = torch.linalg.cholesky(cap_f)
 
         rhs = torch.bmm(d_inv_u.transpose(1, 2), diff.unsqueeze(-1))  # (B, r, 1)
-        m_eta = torch.cholesky_solve(rhs, chol).squeeze(-1)           # (B, r)
+        m_eta = torch.cholesky_solve(rhs.float(), chol).squeeze(-1).to(h.dtype) # (B, r)
 
         post_mu = mu + torch.bmm(u, m_eta.unsqueeze(-1)).squeeze(-1)  # (B, K)
         # u_k^T C^{-1} u_k via triangular solve L^{-1} U^T
-        linv_ut = torch.linalg.solve_triangular(chol, u.transpose(1, 2), upper=False)  # (B, r, K)
+        linv_ut = torch.linalg.solve_triangular(chol, u.transpose(1, 2).float(), upper=False).to(h.dtype)  # (B, r, K)
         post_var = diag_var + linv_ut.pow(2).sum(dim=1)                                # (B, K)
 
         post_mu = torch.where(obs_mask, safe_obs, post_mu)
@@ -647,14 +652,15 @@ class LowRankMVTDensityHead(nn.Module):
         eye_r = torch.eye(r_dim, device=h.device, dtype=h.dtype).unsqueeze(0).expand(bsz, -1, -1)
         cap = eye_r + torch.bmm(u_masked.transpose(1, 2), d_inv_u)
 
-        chol = torch.linalg.cholesky(cap)
-        logdet_cap = 2.0 * torch.diagonal(chol, dim1=-2, dim2=-1).log().sum(dim=-1)
+        cap_f = cap.float()
+        chol = torch.linalg.cholesky(cap_f)
+        logdet_cap = 2.0 * torch.diagonal(chol, dim1=-2, dim2=-1).log().sum(dim=-1).to(h.dtype)
         logdet_d = (torch.log(diag_s2) * mask_f).sum(dim=-1)
         logdet_sigma = logdet_d + logdet_cap
 
         quad_d = (diff.pow(2) * inv_d).sum(dim=-1)
         proj = torch.bmm(d_inv_u.transpose(1, 2), diff.unsqueeze(-1))
-        solved = torch.cholesky_solve(proj, chol)
+        solved = torch.cholesky_solve(proj.float(), chol).to(h.dtype)
         quad_lowrank = (proj * solved).sum(dim=(1, 2))
         mahal = torch.clamp(quad_d - quad_lowrank, min=0.0)
 
@@ -693,10 +699,11 @@ class LowRankMVTDensityHead(nn.Module):
         d_inv_u = u * inv_d.unsqueeze(-1)
         eye_r = torch.eye(r_dim, device=h.device, dtype=h.dtype).unsqueeze(0).expand(bsz, -1, -1)
         cap = eye_r + torch.bmm(u_masked.transpose(1, 2), d_inv_u)
-        chol = torch.linalg.cholesky(cap)
+        cap_f = cap.float()
+        chol = torch.linalg.cholesky(cap_f)
 
         rhs = torch.bmm(d_inv_u.transpose(1, 2), diff.unsqueeze(-1))
-        m_eta = torch.cholesky_solve(rhs, chol).squeeze(-1)
+        m_eta = torch.cholesky_solve(rhs.float(), chol).squeeze(-1).to(h.dtype)
         quad_d = (diff.pow(2) * inv_d).sum(dim=-1)
         quad_lr = (rhs.squeeze(-1) * m_eta).sum(dim=-1)
         mahal_b = torch.clamp(quad_d - quad_lr, min=0.0)
@@ -1191,6 +1198,7 @@ class PretrainAnchoredLaplaceHead(nn.Module):
         bsz, k_dim, r_dim = u.shape
         obs_b = torch.ones((bsz, k_dim), dtype=torch.bool, device=h.device) if obs_mask is None else obs_mask.bool()
         mask_f = obs_b.to(h.dtype)
+        target = target.to(h.dtype)
         safe_target = torch.where(obs_b, target, mu)
         diff = (safe_target - mu) * mask_f
         inv_d = mask_f / diag_var
@@ -1199,12 +1207,13 @@ class PretrainAnchoredLaplaceHead(nn.Module):
         d_inv_u = u * inv_d.unsqueeze(-1)
         eye_r = torch.eye(r_dim, device=h.device, dtype=h.dtype).unsqueeze(0).expand(bsz, -1, -1)
         cap = eye_r + torch.bmm(u_masked.transpose(1, 2), d_inv_u)
-        chol = torch.linalg.cholesky(cap)
-        logdet_sigma = (torch.log(diag_var) * mask_f).sum(dim=-1) + 2.0 * torch.diagonal(chol, dim1=-2, dim2=-1).log().sum(dim=-1)
+        cap_f = cap.float()
+        chol = torch.linalg.cholesky(cap_f)
+        logdet_sigma = (torch.log(diag_var) * mask_f).sum(dim=-1) + 2.0 * torch.diagonal(chol, dim1=-2, dim2=-1).log().sum(dim=-1).to(h.dtype)
 
         quad_d = (diff.pow(2) * inv_d).sum(dim=-1)
         proj = torch.bmm(d_inv_u.transpose(1, 2), diff.unsqueeze(-1))
-        solved = torch.cholesky_solve(proj, chol)
+        solved = torch.cholesky_solve(proj.float(), chol).to(h.dtype)
         mahal = torch.clamp(quad_d - (proj * solved).sum(dim=(1, 2)), min=0.0)
 
         counts = mask_f.sum(dim=-1)
@@ -1226,6 +1235,7 @@ class PretrainAnchoredLaplaceHead(nn.Module):
         bsz, k_dim, r_dim = u.shape
         obs_b = observed_mask.bool()
         mask_f = obs_b.to(h.dtype)
+        observed_values = observed_values.to(h.dtype)
 
         safe_obs = torch.where(obs_b, observed_values, mu)
         diff = (safe_obs - mu) * mask_f
@@ -1234,12 +1244,13 @@ class PretrainAnchoredLaplaceHead(nn.Module):
         d_inv_u = u * inv_d.unsqueeze(-1)
         eye_r = torch.eye(r_dim, device=h.device, dtype=h.dtype).unsqueeze(0).expand(bsz, -1, -1)
         cap = eye_r + torch.bmm(u_masked.transpose(1, 2), d_inv_u)
-        chol = torch.linalg.cholesky(cap)
+        cap_f = cap.float()
+        chol = torch.linalg.cholesky(cap_f)
 
         rhs = torch.bmm(d_inv_u.transpose(1, 2), diff.unsqueeze(-1))
-        m_eta = torch.cholesky_solve(rhs, chol).squeeze(-1)
+        m_eta = torch.cholesky_solve(rhs.float(), chol).squeeze(-1).to(h.dtype)
         post_mu = mu + torch.bmm(u, m_eta.unsqueeze(-1)).squeeze(-1)
-        linv_ut = torch.linalg.solve_triangular(chol, u.transpose(1, 2), upper=False)
+        linv_ut = torch.linalg.solve_triangular(chol, u.transpose(1, 2).float(), upper=False).to(h.dtype)
         post_var = diag_var + linv_ut.pow(2).sum(dim=1)
 
         post_mu = torch.where(obs_b, safe_obs, post_mu)
@@ -2147,14 +2158,14 @@ class SubsampledNTKRicherLaplaceHead(nn.Module):
                 u_masked = u * mask_f.unsqueeze(-1)
                 d_inv_u = u * inv_d.unsqueeze(-1)
                 eye_r = torch.eye(r_dim, device=device, dtype=dtype).unsqueeze(0).expand(n_samples, -1, -1)
-                chol_c = torch.linalg.cholesky(eye_r + torch.bmm(u_masked.transpose(1, 2), d_inv_u))
+                chol_c = torch.linalg.cholesky((eye_r + torch.bmm(u_masked.transpose(1, 2), d_inv_u)).float())
 
                 ut_dinv_psi = torch.bmm(d_inv_u.transpose(1, 2), psi_masked)
-                cinv_ut_dinv_psi = torch.cholesky_solve(ut_dinv_psi, chol_c)
+                cinv_ut_dinv_psi = torch.cholesky_solve(ut_dinv_psi.float(), chol_c).to(dtype)
                 prec = prec - torch.einsum("nrp,nrq->pq", ut_dinv_psi, cinv_ut_dinv_psi)
 
                 ut_dinv_y = torch.bmm(d_inv_u.transpose(1, 2), res_y.unsqueeze(-1))
-                cinv_ut_dinv_y = torch.cholesky_solve(ut_dinv_y, chol_c).squeeze(-1)
+                cinv_ut_dinv_y = torch.cholesky_solve(ut_dinv_y.float(), chol_c).squeeze(-1).to(dtype)
                 rhs = rhs - torch.einsum("nrp,nr->p", ut_dinv_psi, cinv_ut_dinv_y)
 
         prec_sym = 0.5 * (prec + prec.transpose(-1, -2))
@@ -2218,17 +2229,18 @@ class SubsampledNTKRicherLaplaceHead(nn.Module):
         bsz, k_dim, r_dim = u.shape
         obs_b = torch.ones((bsz, k_dim), dtype=torch.bool, device=h.device) if obs_mask is None else obs_mask.bool()
         mask_f = obs_b.to(h.dtype)
+        target = target.to(h.dtype)
         safe_target = torch.where(obs_b, target, mu)
         diff = (safe_target - mu) * mask_f
         inv_d = mask_f / diag_var
         u_masked = u * mask_f.unsqueeze(-1)
         d_inv_u = u * inv_d.unsqueeze(-1)
         eye_r = torch.eye(r_dim, device=h.device, dtype=h.dtype).unsqueeze(0).expand(bsz, -1, -1)
-        chol = torch.linalg.cholesky(eye_r + torch.bmm(u_masked.transpose(1, 2), d_inv_u))
-        logdet_sigma = (torch.log(diag_var) * mask_f).sum(dim=-1) + 2.0 * torch.diagonal(chol, dim1=-2, dim2=-1).log().sum(dim=-1)
+        chol = torch.linalg.cholesky((eye_r + torch.bmm(u_masked.transpose(1, 2), d_inv_u)).float())
+        logdet_sigma = (torch.log(diag_var) * mask_f).sum(dim=-1) + 2.0 * torch.diagonal(chol, dim1=-2, dim2=-1).log().sum(dim=-1).to(h.dtype)
         quad_d = (diff.pow(2) * inv_d).sum(dim=-1)
         proj = torch.bmm(d_inv_u.transpose(1, 2), diff.unsqueeze(-1))
-        solved = torch.cholesky_solve(proj, chol)
+        solved = torch.cholesky_solve(proj.float(), chol).to(h.dtype)
         mahal = torch.clamp(quad_d - (proj * solved).sum(dim=(1, 2)), min=0.0)
         counts = mask_f.sum(dim=-1)
         lp = -0.5 * (mahal + logdet_sigma + counts * math.log(2.0 * math.pi))
@@ -2538,3 +2550,325 @@ def v47_decision_local_certificate(
         "decision_local_regret_ub": regret_ub,
         "certified_optimal": bool(union_opt >= 1.0 - float(alpha)),
     }
+
+
+
+class HurdleContinuousDensityHead(nn.Module):
+    """Zero-inflated / hurdle continuous density head for sparse non-negative measurements (y >= 0).
+
+    Models each coordinate as an exact mixed discrete-continuous hurdle distribution:
+      - Point mass at zero / nondetection: P(Y = 0 | h) = 1 - p_nz(h), where p_nz = sigmoid(logit_nz)
+      - Positive continuous slab on (0, inf): positive-truncated Gaussian N_+(y; mu(h), var(h))
+        with exact normalizer Z = Phi(mu / sigma), integrating to 1 over y > 0.
+    """
+
+    def __init__(
+        self,
+        hidden_dim: int,
+        min_var: float = 1e-2,
+        max_var: float = 4.0,
+        zero_thresh: float = 1e-6,
+    ) -> None:
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.LayerNorm(hidden_dim),
+            nn.Linear(hidden_dim, hidden_dim // 2),
+            nn.GELU(),
+            nn.Linear(hidden_dim // 2, 3),
+        )
+        self.min_var = min_var
+        self.max_var = max_var
+        self.zero_thresh = zero_thresh
+
+    def forward(self, h: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Return (logit_nz, mu_pos, var_pos) each of shape (...,)."""
+        raw = self.net(h)
+        logit_nz = raw[..., 0]
+        mu_pos = F.softplus(raw[..., 1])
+        var_pos = torch.clamp(F.softplus(raw[..., 2]) + self.min_var, min=self.min_var, max=self.max_var)
+        return logit_nz, mu_pos, var_pos
+
+    def expected_value(self, h: torch.Tensor) -> torch.Tensor:
+        """Expected intensity E[Y | h] = p_nz * E[Y | Y > 0, h]."""
+        logit_nz, mu_pos, var_pos = self.forward(h)
+        p_nz = torch.sigmoid(logit_nz)
+        sd = torch.sqrt(var_pos)
+        alpha = -mu_pos / sd
+        z_norm = torch.clamp(1.0 - _gaussian_cdf(alpha), min=1e-6)
+        phi = torch.exp(-0.5 * alpha.pow(2)) / math.sqrt(2.0 * math.pi)
+        e_pos = mu_pos + sd * (phi / z_norm)
+        return p_nz * e_pos
+
+    def log_prob(
+        self,
+        h: torch.Tensor,
+        target: torch.Tensor,
+        mask: torch.Tensor | None = None,
+        normalize_by_count: bool = True,
+    ) -> torch.Tensor:
+        """Exact observed-data mixed log-likelihood per sample `(B,)`."""
+        logit_nz, mu_pos, var_pos = self.forward(h)
+        sd = torch.sqrt(var_pos)
+        is_zero = target <= self.zero_thresh
+
+        log_p_zero = F.logsigmoid(-logit_nz)
+        log_p_nz = F.logsigmoid(logit_nz)
+        # Positive-truncated Gaussian log-density: log N(y; mu, var) - log Phi(mu / sd)
+        log_gauss = -0.5 * ((target - mu_pos).pow(2) / var_pos + torch.log(var_pos) + math.log(2.0 * math.pi))
+        log_z = torch.log(torch.clamp(_gaussian_cdf(mu_pos / sd), min=1e-6))
+        log_p_pos = log_p_nz + log_gauss - log_z
+
+        lp_elem = torch.where(is_zero, log_p_zero, log_p_pos)
+        if mask is not None:
+            m = mask.float()
+            total = (lp_elem * m).sum(dim=-1)
+            return total / torch.clamp(m.sum(dim=-1), min=1.0) if normalize_by_count else total
+        return lp_elem.mean(dim=-1) if normalize_by_count else lp_elem.sum(dim=-1)
+
+
+class CoupledGMMDensityHead(nn.Module):
+    """Mixture of coupled low-rank multivariate Gaussians with exact analytical conditioning & feasibility.
+
+    Represents:
+        q_theta(z | x) = sum_{m=1}^M pi_m(x) * N(z; mu_m(x), diag(d_m(x)) + U_m(x) U_m(x)^T)
+
+    Retains:
+      1. Exact O(|S| r^2 + r^3) Woodbury + Matrix Determinant Lemma log-density under arbitrary masks.
+      2. Exact analytical Bayesian conditioning updating BOTH component posteriors (mu_{m,u|o}, Sigma_{m,u|o})
+         AND posterior mixture weights pi_tilde_m(x, z_o) proportional to pi_m(x) N(z_o; mu_{m,o}, Sigma_{m,oo}).
+      3. Tractable multimodal feasibility r(x) = sum_m pi_m(x) r_m(x) via Rao-Blackwellized factor integration.
+    """
+
+    def __init__(
+        self,
+        hidden_dim: int,
+        num_components: int = 3,
+        rank: int = 4,
+        min_var: float = 2e-2,
+        max_var: float = 16.0,
+        u_scale: float = 0.5,
+    ) -> None:
+        super().__init__()
+        self.hidden_dim = hidden_dim
+        self.num_components = num_components
+        self.rank = rank
+        self.min_var = min_var
+        self.max_var = max_var
+        self.u_scale = u_scale
+
+        self.pi_net = nn.Sequential(
+            nn.LayerNorm(hidden_dim),
+            nn.Linear(hidden_dim, hidden_dim // 2),
+            nn.GELU(),
+            nn.Linear(hidden_dim // 2, num_components),
+        )
+        self.comp_net = nn.Sequential(
+            nn.LayerNorm(hidden_dim),
+            nn.Linear(hidden_dim, hidden_dim),
+            nn.GELU(),
+            nn.Linear(hidden_dim, num_components * (2 + rank)),
+        )
+
+    def forward(
+        self,
+        h: torch.Tensor,
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Return `(log_pi, mu, diag_var, U)` with shapes `(B, M)`, `(B, M, K)`, `(B, M, K)`, `(B, M, K, r)`."""
+        bsz, k_dim, _ = h.shape
+        m_dim = self.num_components
+        r_dim = self.rank
+
+        h_pool = h.mean(dim=1)  # (B, H)
+        log_pi = F.log_softmax(self.pi_net(h_pool), dim=-1)  # (B, M)
+
+        raw = self.comp_net(h).view(bsz, k_dim, m_dim, 2 + r_dim).permute(0, 2, 1, 3)  # (B, M, K, 2+r)
+        mu = raw[..., 0]  # (B, M, K)
+        diag_var = torch.clamp(F.softplus(raw[..., 1]) + self.min_var, min=self.min_var, max=self.max_var)
+        u_mat = raw[..., 2:] * self.u_scale  # (B, M, K, r)
+        return log_pi, mu, diag_var, u_mat
+
+    @staticmethod
+    def _component_log_prob_woodbury(
+        mu: torch.Tensor,
+        diag_var: torch.Tensor,
+        u_mat: torch.Tensor,
+        target: torch.Tensor,
+        mask: torch.Tensor | None = None,
+    ) -> torch.Tensor:
+        """Exact unnormalized component log-density `(B, M)` via Woodbury + Matrix Determinant Lemma."""
+        # mu, diag_var: (B, M, K); u_mat: (B, M, K, r); target: (B, K); mask: (B, K) bool
+        bsz, m_dim, k_dim, r_dim = u_mat.shape
+        if mask is None:
+            m_f = torch.ones((bsz, 1, k_dim), dtype=mu.dtype, device=mu.device)
+        else:
+            m_f = mask.to(dtype=mu.dtype).unsqueeze(1)  # (B, 1, K)
+
+        diff = (target.unsqueeze(1) - mu) * m_f  # (B, M, K)
+        safe_var = torch.where(m_f > 0.5, diag_var, torch.ones_like(diag_var))
+        inv_d = m_f / safe_var  # (B, M, K)
+        u_m = u_mat * m_f.unsqueeze(-1)  # (B, M, K, r)
+
+        # Capacitance matrix M = I_r + U^T D^{-1} U : (B, M, r, r)
+        u_scaled = u_m * inv_d.unsqueeze(-1)  # (B, M, K, r)
+        eye = torch.eye(r_dim, dtype=mu.dtype, device=mu.device).view(1, 1, r_dim, r_dim)
+        cap = eye + torch.einsum("bmkr,bmks->bmrs", u_m, u_scaled)
+        chol = torch.linalg.cholesky(cap + 1e-5 * eye)  # (B, M, r, r)
+
+        log_det_d = (torch.log(safe_var) * m_f).sum(dim=-1)  # (B, M)
+        log_det_cap = 2.0 * torch.log(torch.diagonal(chol, dim1=-2, dim2=-1)).sum(dim=-1)  # (B, M)
+        log_det = log_det_d + log_det_cap
+
+        # Quadratic form: diff^T D^{-1} diff - (U^T D^{-1} diff)^T M^{-1} (U^T D^{-1} diff)
+        quad_d = (diff.pow(2) * inv_d).sum(dim=-1)  # (B, M)
+        v_vec = torch.einsum("bmkr,bmk->bmr", u_scaled, diff).unsqueeze(-1)  # (B, M, r, 1)
+        solved = torch.cholesky_solve(v_vec, chol).squeeze(-1)  # (B, M, r)
+        quad_corr = (v_vec.squeeze(-1) * solved).sum(dim=-1)  # (B, M)
+        quad = torch.clamp(quad_d - quad_corr, min=0.0)
+
+        n_obs = m_f.sum(dim=-1)  # (B, 1)
+        return -0.5 * (n_obs * math.log(2.0 * math.pi) + log_det + quad)
+
+    def log_prob_masked(
+        self,
+        h: torch.Tensor,
+        target: torch.Tensor,
+        mask: torch.Tensor | None = None,
+        normalize_by_count: bool = True,
+    ) -> torch.Tensor:
+        """Exact mixture log-density `(B,)` over observed coordinates `mask`."""
+        log_pi, mu, diag_var, u_mat = self.forward(h)
+        comp_lp = self._component_log_prob_woodbury(mu, diag_var, u_mat, target, mask=mask)  # (B, M)
+        total_lp = torch.logsumexp(log_pi + comp_lp, dim=-1)  # (B,)
+        if not normalize_by_count:
+            return total_lp
+        if mask is None:
+            denom = float(target.shape[-1])
+            return total_lp / max(denom, 1.0)
+        return total_lp / torch.clamp(mask.float().sum(dim=-1), min=1.0)
+
+    def conditional_posterior(
+        self,
+        h: torch.Tensor,
+        target: torch.Tensor,
+        obs_mask: torch.Tensor,
+    ) -> dict[str, torch.Tensor]:
+        """Exact analytical Bayesian conditioning on observed coordinates `obs_mask (B, K)`.
+
+        Updates BOTH:
+          - Posterior mixture weights `post_log_pi (B, M)` via Bayes' rule on `z_o`
+          - Component conditional parameters `(post_mu (B, M, K), post_diag_var (B, M, K), post_u (B, M, K, r))`
+            such that on unobserved coordinates `u = ~obs_mask`, each component posterior is
+            `N(post_mu_m, diag(post_diag_var_m) + post_u_m post_u_m^T)` exactly!
+        Also returns mixture summary moments `(mix_mean, mix_var)` of shape `(B, K)`.
+        """
+        log_pi, mu, diag_var, u_mat = self.forward(h)
+        bsz, m_dim, k_dim, r_dim = u_mat.shape
+
+        # 1) Posterior mixture weights via exact Bayes' rule on observed coordinates z_o
+        obs_lp = self._component_log_prob_woodbury(mu, diag_var, u_mat, target, mask=obs_mask)  # (B, M)
+        unnorm_log_pi = log_pi + obs_lp
+        post_log_pi = unnorm_log_pi - torch.logsumexp(unnorm_log_pi, dim=-1, keepdim=True)  # (B, M)
+
+        # 2) Component Woodbury-Schur posterior parameters
+        o_f = obs_mask.to(dtype=mu.dtype).unsqueeze(1)  # (B, 1, K)
+        diff_o = (target.unsqueeze(1) - mu) * o_f
+        inv_do = o_f / diag_var
+        u_o = u_mat * o_f.unsqueeze(-1)
+        u_o_scaled = u_o * inv_do.unsqueeze(-1)
+
+        eye = torch.eye(r_dim, dtype=mu.dtype, device=mu.device).view(1, 1, r_dim, r_dim)
+        cap_o = eye + torch.einsum("bmkr,bmks->bmrs", u_o, u_o_scaled)
+        chol_o = torch.linalg.cholesky(cap_o + 1e-5 * eye)  # (B, M, r, r)
+
+        # Mean shift: U_u @ M_o^{-1} (U_o^T D_o^{-1} (z_o - mu_o))
+        v_o = torch.einsum("bmkr,bmk->bmr", u_o_scaled, diff_o).unsqueeze(-1)  # (B, M, r, 1)
+        g_o = torch.cholesky_solve(v_o, chol_o).squeeze(-1)  # (B, M, r)
+        post_mu = mu + torch.einsum("bmkr,bmr->bmk", u_mat, g_o)  # (B, M, K)
+
+        # Conditional factor matrix: U_tilde = U @ L_o^{-T}, so U_tilde U_tilde^T = U M_o^{-1} U^T
+        # Solve L_o X = U^T -> X = L_o^{-1} U^T -> U_tilde = X^T
+        u_t = u_mat.transpose(-1, -2)  # (B, M, r, K)
+        u_tilde = torch.linalg.solve_triangular(chol_o, u_t, upper=False).transpose(-1, -2)  # (B, M, K, r)
+
+        # Clamp observed coordinates to exact observed values with zero variance
+        obs_b = obs_mask.unsqueeze(1)  # (B, 1, K)
+        post_mu = torch.where(obs_b, target.unsqueeze(1).expand(-1, m_dim, -1), post_mu)
+        post_diag_var = torch.where(obs_b, torch.zeros_like(diag_var), diag_var)
+        post_u = torch.where(obs_b.unsqueeze(-1), torch.zeros_like(u_tilde), u_tilde)
+
+        # Law of total expectation & variance for mixture moments
+        post_pi = torch.exp(post_log_pi).unsqueeze(-1)  # (B, M, 1)
+        comp_var = post_diag_var + post_u.pow(2).sum(dim=-1)  # (B, M, K)
+        mix_mean = (post_pi * post_mu).sum(dim=1)  # (B, K)
+        mix_var = (post_pi * (comp_var + (post_mu - mix_mean.unsqueeze(1)).pow(2))).sum(dim=1)  # (B, K)
+
+        return {
+            "post_log_pi": post_log_pi,
+            "post_mu": post_mu,
+            "post_diag_var": post_diag_var,
+            "post_u": post_u,
+            "mix_mean": mix_mean,
+            "mix_var": mix_var,
+        }
+
+    def conditional_log_prob(
+        self,
+        h: torch.Tensor,
+        target: torch.Tensor,
+        obs_mask: torch.Tensor,
+        normalize_by_count: bool = True,
+    ) -> torch.Tensor:
+        """Exact analytical conditional log-density log q(z_u | z_o, x) on unobserved coords `~obs_mask`."""
+        post = self.conditional_posterior(h, target, obs_mask)
+        unobs_mask = ~obs_mask
+        comp_lp_u = self._component_log_prob_woodbury(
+            post["post_mu"], post["post_diag_var"], post["post_u"], target, mask=unobs_mask
+        )
+        total_lp = torch.logsumexp(post["post_log_pi"] + comp_lp_u, dim=-1)
+        if not normalize_by_count:
+            return total_lp
+        return total_lp / torch.clamp(unobs_mask.float().sum(dim=-1), min=1.0)
+
+    def feasibility_prob(
+        self,
+        h: torch.Tensor,
+        lower: torch.Tensor,
+        upper: torch.Tensor,
+        n_mc: int = 256,
+        obs_mask: torch.Tensor | None = None,
+        target: torch.Tensor | None = None,
+    ) -> torch.Tensor:
+        """Exact/Rao-Blackwellized multimodal feasibility r(x) = sum_m pi_m(x) * r_m(x).
+
+        When `obs_mask` and `target` are provided, evaluates conditional feasibility on unobserved
+        coordinates using updated posterior weights `post_log_pi` and Schur component posteriors.
+        """
+        if obs_mask is not None and target is not None:
+            post = self.conditional_posterior(h, target, obs_mask)
+            log_pi = post["post_log_pi"]
+            mu = post["post_mu"]
+            diag_var = post["post_diag_var"]
+            u_mat = post["post_u"]
+            eval_mask = ~obs_mask
+        else:
+            log_pi, mu, diag_var, u_mat = self.forward(h)
+            eval_mask = torch.ones((h.shape[0], h.shape[1]), dtype=torch.bool, device=h.device)
+
+        bsz, m_dim, k_dim, r_dim = u_mat.shape
+        # Rao-Blackwellized integration over latent factors eta ~ N(0, I_r):
+        # Given eta, coordinates are conditionally independent Gaussians N(mu + U eta, diag_var).
+        gen = torch.Generator(device=h.device)
+        gen.manual_seed(12345)
+        eta = torch.randn((n_mc, 1, 1, r_dim), generator=gen, device=h.device, dtype=h.dtype)  # (S, 1, 1, r)
+        shift = torch.matmul(u_mat.unsqueeze(0), eta.unsqueeze(-1)).squeeze(-1)  # (S, B, M, K)
+        cond_mu = mu.unsqueeze(0) + shift  # (S, B, M, K)
+        sd = torch.sqrt(torch.clamp(diag_var, min=1e-6)).unsqueeze(0)  # (1, B, M, K)
+
+        lo = lower.view(1, -1, 1, k_dim) if lower.ndim == 2 else lower.view(1, 1, 1, k_dim)
+        hi = upper.view(1, -1, 1, k_dim) if upper.ndim == 2 else upper.view(1, 1, 1, k_dim)
+        p_coord = torch.clamp(_gaussian_cdf((hi - cond_mu) / sd) - _gaussian_cdf((lo - cond_mu) / sd), min=0.0, max=1.0)
+        # Coordinates outside eval_mask have factor 1.0 (already satisfied/observed)
+        p_coord = torch.where(eval_mask.view(1, bsz, 1, k_dim), p_coord, torch.ones_like(p_coord))
+        comp_feas = p_coord.prod(dim=-1).mean(dim=0)  # (B, M)
+        pi = torch.exp(log_pi)  # (B, M)
+        return (pi * comp_feas).sum(dim=-1)  # (B,)

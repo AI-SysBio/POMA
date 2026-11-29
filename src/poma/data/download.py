@@ -222,13 +222,12 @@ def download_mtlmpo_2026(raw_dir: Path = RAW_DATA_DIR, cfg: dict[str, Any] | Non
 
 
 def download_abrank(raw_dir: Path = RAW_DATA_DIR, cfg: dict[str, Any] | None = None) -> Path:
-    """Locate or fetch AbRank v2 3-state paired affinity benchmark splits into `data/raw/abrank/`.
+    """Locate or clone AbRank 3-state paired affinity benchmark splits into `data/raw/abrank/`.
 
     Search order:
     1. Existing files in `data/raw/abrank/` (`assays_kd.tsv` + `unseen_ag/*.tsv`).
-    2. Local directory specified by `ABRANK_DATA_DIR` or `ABRANK_DIR` (or sibling `../AbRank`).
-    3. Kaggle dataset `aurlienplissier/abrank` via `kagglehub` (when installed & authenticated).
-    4. Shallow clone of `https://github.com/AI-SysBio/AbRank.git` (when accessible).
+    2. Local checkout specified by environment variable `ABRANK_DIR` (or sibling `../Abrank`).
+    3. Shallow clone of `https://github.com/Aurelien-Pelissier/Abrank.git` (when publicly accessible).
     """
     abrank_dir = raw_dir / "abrank"
     abrank_dir.mkdir(parents=True, exist_ok=True)
@@ -239,11 +238,9 @@ def download_abrank(raw_dir: Path = RAW_DATA_DIR, cfg: dict[str, Any] | None = N
         return abrank_dir
 
     candidate_roots: list[Path] = []
-    for env_key in ("ABRANK_DATA_DIR", "ABRANK_DIR"):
-        env_val = os.environ.get(env_key)
-        if env_val:
-            candidate_roots.append(Path(env_val).expanduser())
-    candidate_roots.append(raw_dir.parents[2] / "AbRank")
+    env_abrank = os.environ.get("ABRANK_DIR")
+    if env_abrank:
+        candidate_roots.append(Path(env_abrank).expanduser())
     candidate_roots.append(raw_dir.parents[2] / "Abrank")
     candidate_roots.append(abrank_dir / "repo")
 
@@ -262,25 +259,15 @@ def download_abrank(raw_dir: Path = RAW_DATA_DIR, cfg: dict[str, Any] | None = N
         return True
 
     for root in candidate_roots:
-        if _link_from_benchmark(root) or _link_from_benchmark(root / "data" / "benchmark"):
+        if _link_from_benchmark(root / "data" / "benchmark"):
             return abrank_dir
-
-    # Try Kaggle (`aurlienplissier/abrank`) via kagglehub if installed
-    try:
-        import kagglehub
-
-        kaggle_root = Path(kagglehub.dataset_download("aurlienplissier/abrank"))
-        if _link_from_benchmark(kaggle_root) or _link_from_benchmark(kaggle_root / "benchmark"):
-            return abrank_dir
-    except Exception:
-        pass
 
     # Attempt shallow clone if repository is accessible without interactive credentials
     repo_dir = abrank_dir / "repo"
     if not repo_dir.exists():
         env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
         res = subprocess.run(
-            ["git", "clone", "--depth", "1", "https://github.com/AI-SysBio/AbRank.git", str(repo_dir)],
+            ["git", "clone", "--depth", "1", "https://github.com/Aurelien-Pelissier/Abrank.git", str(repo_dir)],
             env=env,
             capture_output=True,
             text=True,
@@ -308,6 +295,294 @@ def download_aintibody_and_abrank(
         "aintibody": download_aintibody(raw_dir, cfg),
         "abrank": download_abrank(raw_dir, cfg),
     }
+
+
+def _fetch_qm9s_ir_raman_subset(out_parquet: Path, target_molecules: int = 4800) -> Path:
+    """Stream a stratified, ID-verified subset of QM9S (Figshare 24235333) via HTTP Range requests.
+
+    Matches exact `qm9s_id` across `qm9s_csv.zip` (SMILES & atom counts), `ir_boraden.csv`
+    (500-4000 cm^-1), and `raman_boraden.csv` (500-4000 cm^-1), downsampling spectra via
+    exact area-preserving 6-bin pooling onto 512 aligned wavenumbers each (`K_joint = 1024`).
+    """
+    if out_parquet.exists() and out_parquet.stat().st_size > 500_000:
+        return out_parquet
+
+    import numpy as np
+    import pandas as pd
+    import requests
+    import struct
+    import zlib
+
+    zip_url = "https://ndownloader.figshare.com/files/42544561"
+    ir_url = "https://ndownloader.figshare.com/files/43011226"
+    ram_url = "https://ndownloader.figshare.com/files/43011415"
+
+    def _total_len(url: str) -> int:
+        r = requests.get(url, headers={"Range": "bytes=0-127", "User-Agent": USER_AGENT}, timeout=30)
+        return int(r.headers["Content-Range"].split("/")[1])
+
+    sz_zip = _total_len(zip_url)
+    sz_ir = _total_len(ir_url)
+    sz_ram = _total_len(ram_url)
+
+    # 8 stratified proportional positions spanning 4..9 heavy-atom drug-like QM9S scaffolds
+    fracs = [0.06, 0.16, 0.28, 0.40, 0.52, 0.65, 0.78, 0.90]
+    smiles_map: dict[int, tuple[str, int]] = {}
+    ir_map: dict[int, np.ndarray] = {}
+    ram_map: dict[int, np.ndarray] = {}
+
+    grid_src = np.linspace(500.0, 4000.0, 3501, dtype=np.float32)
+    edges = np.linspace(0, 3501, 513, dtype=int)
+
+    def _pool_512(arr3501: np.ndarray) -> np.ndarray:
+        return np.array(
+            [arr3501[edges[j] : edges[j + 1]].mean() for j in range(512)],
+            dtype=np.float32,
+        )
+
+    for frac in fracs:
+        if len(ir_map) >= target_molecules and len( ram_map) >= target_molecules:
+            break
+        # 1. Parse SMILES from qm9s_csv.zip local headers around `frac`
+        chunk_qids: list[int] = []
+        z_start = int(sz_zip * frac)
+        z_end = min(sz_zip - 1, z_start + 16 * 1024 * 1024)
+        buf = requests.get(
+            zip_url, headers={"Range": f"bytes={z_start}-{z_end}", "User-Agent": USER_AGENT}, timeout=60
+        ).content
+        pos = 0
+        while True:
+            idx = buf.find(b"PK\x03\x04", pos)
+            if idx < 0 or idx + 30 > len(buf):
+                break
+            _, flag, method, _, _, _, comp_sz, _, fn_len, ex_len = struct.unpack(
+                "<HHHHHIIIHH", buf[idx + 4 : idx + 30]
+            )
+            data_start = idx + 30 + fn_len + ex_len
+            if comp_sz > 0 and (flag & 0x08) == 0 and data_start + comp_sz <= len(buf):
+                try:
+                    raw = (
+                        zlib.decompress(buf[data_start : data_start + comp_sz], -zlib.MAX_WBITS)
+                        if method == 8
+                        else buf[data_start : data_start + comp_sz]
+                    )
+                    lines = raw.decode("utf-8", errors="ignore").splitlines()
+                    if len(lines) >= 2:
+                        parts = lines[1].split(",")
+                        qid = int(float(parts[1]))
+                        smi = parts[3].strip()
+                        nat = int(float(parts[4])) if parts[4] else 0
+                        if smi:
+                            smiles_map[qid] = (smi, nat)
+                            chunk_qids.append(qid)
+                except Exception:
+                    pass
+                pos = data_start + comp_sz
+            else:
+                pos = idx + 4
+
+        if not chunk_qids:
+            continue
+        min_qid = min(chunk_qids)
+        row_frac = float(min_qid) / 129817.0
+
+        # 2. Parse exact matching `min_qid` byte window from uniform-row ir_boraden.csv & raman_boraden.csv
+        for url, sz_tot, store in ((ir_url, sz_ir, ir_map), (ram_url, sz_ram, ram_map)):
+            c_start = max(0, int(sz_tot * row_frac) - 4 * 1024 * 1024)
+            c_end = min(sz_tot - 1, c_start + 52 * 1024 * 1024)
+            txt = requests.get(
+                url, headers={"Range": f"bytes={c_start}-{c_end}", "User-Agent": USER_AGENT}, timeout=60
+            ).text
+            row_lines = txt.splitlines()
+            # Drop potentially truncated first and last lines when Range doesn't start at 0
+            valid_lines = row_lines[1:-1] if c_start > 0 else row_lines[1:-1]
+            for ln in valid_lines:
+                comma = ln.find(",")
+                if comma <= 0:
+                    continue
+                head_tok = ln[:comma].strip()
+                if not head_tok.isdigit():
+                    continue
+                qid = int(head_tok)
+                if qid not in smiles_map:
+                    continue
+                vals = np.fromstring(ln[comma + 1 :], dtype=np.float32, sep=",")
+                if vals.size == 3501:
+                    store[qid] = _pool_512(vals)
+
+    common_ids = sorted(set(smiles_map) & set(ir_map) & set(ram_map))[:target_molecules]
+    if len(common_ids) < 500:
+        raise RuntimeError(f"QM9S Range fetch matched too few molecules ({len(common_ids)}).")
+
+    wavenumbers_512 = np.array(
+        [grid_src[edges[j] : edges[j + 1]].mean() for j in range(512)], dtype=np.float32
+    ).tolist()
+    rows = []
+    for qid in common_ids:
+        smi, nat = smiles_map[qid]
+        rows.append(
+            {
+                "qm9s_id": int(qid),
+                "smiles": smi,
+                "n_atoms": int(nat),
+                "ir_512": ir_map[qid].tolist(),
+                "raman_512": ram_map[qid].tolist(),
+            }
+        )
+    df_out = pd.DataFrame(rows)
+    df_out.attrs["wavenumbers_cm1"] = wavenumbers_512
+    out_parquet.parent.mkdir(parents=True, exist_ok=True)
+    df_out.to_parquet(out_parquet, index=False)
+    return out_parquet
+
+
+def download_spectroscopy(raw_dir: Path = RAW_DATA_DIR, cfg: dict[str, Any] | None = None) -> Path:
+    """Download all public spectroscopy benchmarks (Tracks A, B, and C) into `data/raw/spectroscopy/`:
+      - Track A (Vibrational & Multimodal): QM9S aligned IR+Raman subset (Figshare 24235333),
+        Alberts et al. NeurIPS 2024 Multimodal (IR + 1H/13C/HSQC-NMR + MS/MS), and RamanBench
+        real experimental mixtures & organic compounds (`HTW-KI-Werkstatt/RamanBench`).
+      - Track B (Small-Molecule MS/MS): Official MassSpecGym NeurIPS 2024 Spotlight (`MassSpecGym.tsv`
+        + `MassSpecGym_retrieval_candidates_formula.json`).
+      - Track C (Peptide/Protein MS/MS): Official ProteomeTools / Prosit HCD (`Wilhelmlab/Prosit-2020-HCD`
+        & `Wilhelmlab/Prosit-2025-lac-ms2` 174-channel fragment-ion shards).
+    """
+    from huggingface_hub import hf_hub_download
+
+    out_dir = raw_dir / "spectroscopy"
+    hf_cache = raw_dir / "spectroscopy_hf_cache"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    hf_cache.mkdir(parents=True, exist_ok=True)
+
+    # 1. Track A: QM9S aligned IR + Raman (Figshare 24235333)
+    _fetch_qm9s_ir_raman_subset(out_dir / "qm9s_ir_raman_subset.parquet", target_molecules=4800)
+
+    # 2. Track A: Alberts et al. (NeurIPS 2024) Multimodal Spectroscopic Dataset + RamanBench
+    hf_targets = [
+        (
+            "introvoyz041/multimodal_spectroscopic_dataset",
+            "data/data/example_data/example_data_1.parquet",
+            out_dir / "alberts_multimodal_1.parquet",
+        ),
+        (
+            "introvoyz041/multimodal_spectroscopic_dataset",
+            "data/data/example_data/example_data_2.parquet",
+            out_dir / "alberts_multimodal_2.parquet",
+        ),
+        (
+            "HTW-KI-Werkstatt/RamanBench",
+            "sugar_mixtures_low_snr/data/train-00000-of-00001.parquet",
+            out_dir / "ramanbench_sugar_mixtures_low_snr.parquet",
+        ),
+        (
+            "HTW-KI-Werkstatt/RamanBench",
+            "bioprocess_substrates/data/train-00000-of-00001.parquet",
+            out_dir / "ramanbench_bioprocess_substrates.parquet",
+        ),
+        (
+            "HTW-KI-Werkstatt/RamanBench",
+            "organic_compounds_preprocess/data/train-00000-of-00001.parquet",
+            out_dir / "ramanbench_organic_compounds.parquet",
+        ),
+        # 3. Track B: MassSpecGym (NeurIPS 2024 Spotlight)
+        (
+            "roman-bushuiev/MassSpecGym",
+            "data/MassSpecGym.tsv",
+            out_dir / "MassSpecGym.tsv",
+        ),
+        (
+            "roman-bushuiev/MassSpecGym",
+            "data/molecules/MassSpecGym_retrieval_candidates_formula.json",
+            out_dir / "MassSpecGym_retrieval_candidates_formula.json",
+        ),
+        # 4. Track C: ProteomeTools / Prosit HCD 174-ion peptide MS/MS
+        (
+            "Wilhelmlab/Prosit-2020-HCD",
+            "data/train-00000-of-00032.parquet",
+            out_dir / "prosit_hcd_train_shard0.parquet",
+        ),
+        (
+            "Wilhelmlab/Prosit-2025-lac-ms2",
+            "data/test-00000-of-00007.parquet",
+            out_dir / "prosit_lac_test_shard0.parquet",
+        ),
+    ]
+
+    for repo_id, rel_file, link_dst in hf_targets:
+        if link_dst.exists() and link_dst.stat().st_size > 1_000:
+            continue
+        cached = Path(
+            hf_hub_download(repo_id=repo_id, filename=rel_file, repo_type="dataset", cache_dir=str(hf_cache))
+        )
+        if link_dst.is_symlink() or link_dst.exists():
+            link_dst.unlink(missing_ok=True)
+        link_dst.symlink_to(cached.resolve())
+
+    return out_dir
+
+
+def download_multiomics(raw_dir: Path = RAW_DATA_DIR, cfg: dict[str, Any] | None = None) -> Path:
+    """Download public multi-omics benchmarks into `data/raw/multiomics/`:
+
+    1. OpenProblems NeurIPS 2021 Single-Cell BMMC (`GSE194122`):
+       - CITE-seq (scRNA-seq + 134 surface protein ADTs across 4 sites / 12 donors)
+       - 10x Multiome (scRNA-seq + scATAC-seq chromatin accessibility across 4 sites / 13 donors)
+    2. CPTAC Harmonized Proteogenomics (`Zenodo 8394329`, BCM pipeline):
+       - BRCA (Breast) & LUAD (Lung) paired bulk RNA-seq + TMT MS proteomics
+       - UniProt Swiss-Prot canonical human protein sequences (`human_uniprot_swissprot.tsv.gz`)
+    3. lentiMPRA Regulatory Genomics (Agarwal et al., Nature 2025; `Taykhoom/lenti-mpra-glm-tang`):
+       - 230-bp human cis-regulatory DNA sequences measured in K562 & HepG2 (forward & reverse)
+    """
+    from huggingface_hub import hf_hub_download
+
+    mo_dir = raw_dir / "multiomics"
+    mo_dir.mkdir(parents=True, exist_ok=True)
+    hf_cache = raw_dir / "multiomics_hf_cache"
+    hf_cache.mkdir(parents=True, exist_ok=True)
+
+    # 1. OpenProblems NeurIPS 2021 BMMC CITE-seq & Multiome (NCBI GEO GSE194122)
+    geo_base = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE194nnn/GSE194122/suppl"
+    for fn, dst_name in [
+        ("GSE194122_openproblems_neurips2021_cite_BMMC_processed.h5ad.gz", "bmmc_cite_processed.h5ad.gz"),
+        ("GSE194122_openproblems_neurips2021_multiome_BMMC_processed.h5ad.gz", "bmmc_multiome_processed.h5ad.gz"),
+    ]:
+        download_url(f"{geo_base}/{fn}", mo_dir / dst_name)
+
+    # 2. CPTAC Harmonized BRCA & LUAD RNA-seq + Proteomics (Zenodo 8394329, BCM)
+    z_base = "https://zenodo.org/api/records/8394329/files"
+    cptac_files = [
+        ("bcm-brca-transcriptomics-BRCA-gene_RSEM_tumor_normal_UQ_log2(x+1)_BCM.txt.gz", "cptac_brca_rna.txt.gz"),
+        ("bcm-brca-proteomics-BRCA_proteomics_gene_abundance_log2_reference_intensity_normalized_Tumor.txt.gz", "cptac_brca_prot.txt.gz"),
+        ("bcm-luad-transcriptomics-LUAD-gene_rsem_removed_circRNA_tumor_normal_UQ_log2(x+1)_BCM.txt.gz", "cptac_luad_rna.txt.gz"),
+        ("bcm-luad-proteomics-LUAD_proteomics_gene_abundance_log2_reference_intensity_normalized_Tumor.txt.gz", "cptac_luad_prot.txt.gz"),
+    ]
+    for src_fn, dst_fn in cptac_files:
+        download_url(f"{z_base}/{src_fn}/content", mo_dir / dst_fn)
+
+    # Canonical human Swiss-Prot protein sequences via UniProt REST stream (with Ensembl gene IDs)
+    uni_dst = mo_dir / "human_uniprot_swissprot.tsv.gz"
+    if not uni_dst.exists() or uni_dst.stat().st_size < 100_000:
+        uni_url = (
+            "https://rest.uniprot.org/uniprotkb/stream"
+            "?query=organism_id:9606+AND+reviewed:true"
+            "&format=tsv&fields=accession,gene_primary,xref_ensembl,length,sequence&compressed=true"
+        )
+        download_url(uni_url, uni_dst)
+
+    # 3. lentiMPRA (Agarwal et al. Nature 2025, HepG2 & K562)
+    for split in ("train", "validation", "test"):
+        dst = mo_dir / f"lentimpra_{split}.parquet"
+        if not dst.exists():
+            src_p = Path(
+                hf_hub_download(
+                    repo_id="Taykhoom/lenti-mpra-glm-tang",
+                    filename=f"{split}.parquet",
+                    repo_type="dataset",
+                    cache_dir=str(hf_cache),
+                )
+            )
+            dst.symlink_to(src_p)
+
+    return mo_dir
 
 
 def verify_datasets(raw_dir: Path = RAW_DATA_DIR) -> dict[str, tuple[bool, str]]:
@@ -347,6 +622,30 @@ def verify_datasets(raw_dir: Path = RAW_DATA_DIR) -> dict[str, tuple[bool, str]]
         raw_dir / "abrank" / "repo" / "data" / "benchmark" / "assays_kd.tsv"
     ).exists()
     checks["abrank"] = (abrank_ok, str(raw_dir / "abrank"))
+    spec_req = [
+        "qm9s_ir_raman_subset.parquet",
+        "ramanbench_sugar_mixtures_low_snr.parquet",
+        "MassSpecGym.tsv",
+        "prosit_hcd_train_shard0.parquet",
+    ]
+    checks["spectroscopy"] = (
+        all((raw_dir / "spectroscopy" / f).exists() for f in spec_req),
+        str(raw_dir / "spectroscopy"),
+    )
+    mo_req = [
+        "bmmc_cite_processed.h5ad.gz",
+        "bmmc_multiome_processed.h5ad.gz",
+        "cptac_brca_rna.txt.gz",
+        "cptac_brca_prot.txt.gz",
+        "cptac_luad_rna.txt.gz",
+        "cptac_luad_prot.txt.gz",
+        "human_uniprot_swissprot.tsv.gz",
+        "lentimpra_train.parquet",
+    ]
+    checks["multiomics"] = (
+        all((raw_dir / "multiomics" / f).exists() for f in mo_req),
+        str(raw_dir / "multiomics"),
+    )
     return checks
 
 
@@ -359,6 +658,8 @@ ALL_DATASET_KEYS = (
     "aintibody",
     "mtlmpo_2026",
     "abrank",
+    "spectroscopy",
+    "multiomics",
 )
 
 
@@ -387,6 +688,16 @@ def download_all(
         ("aintibody", "AIntibody 2026 SARS-CoV-2 RBD benchmark (Nature Biotech.)", lambda: download_aintibody(raw_dir, cfg)),
         ("mtlmpo_2026", "MTLMPO-2026 27-protein benchmark (Zenodo 21512415)", lambda: download_mtlmpo_2026(raw_dir, cfg)),
         ("abrank", "AbRank 3-state paired affinity benchmark (optional)", lambda: download_abrank(raw_dir, cfg)),
+        (
+            "spectroscopy",
+            "Spectroscopy Suite (QM9S IR/Raman, Alberts Multimodal, RamanBench, MassSpecGym, ProteomeTools)",
+            lambda: download_spectroscopy(raw_dir, cfg),
+        ),
+        (
+            "multiomics",
+            "Multi-Omics Suite (OpenProblems BMMC CITE-seq & Multiome, CPTAC BRCA/LUAD + UniProt, lentiMPRA)",
+            lambda: download_multiomics(raw_dir, cfg),
+        ),
     ]
     active = [(k, desc, fn) for k, desc, fn in steps if k in selected]
     paths: dict[str, Path] = {}

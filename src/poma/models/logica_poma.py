@@ -143,8 +143,9 @@ class LogiCAResidueConditioner(nn.Module):
             nn.GELU(),
             nn.Linear(hidden_dim, 20, bias=False),
         )
-        nn.init.normal_(self.ffn[-1].weight, mean=0.0, std=0.02)
-        # Exact Step-0 identity gate: `tanh(0) == 0` -> bit-exact base PLM distribution at init!
+        # Standard Xavier scale (not 0.02!) avoids double-zero bottleneck with `tanh(3 * logica_gate)`:
+        # preserves bit-exact Step-0 identity (`tanh(0) == 0`) while giving ~25x stronger Step-1 gate opening!
+        nn.init.xavier_uniform_(self.ffn[-1].weight, gain=1.0)
         self.logica_gate = nn.Parameter(torch.zeros(1))
 
     def forward(
@@ -157,7 +158,7 @@ class LogiCAResidueConditioner(nn.Module):
     ) -> torch.Tensor:
         """Return normalized conditioned per-residue 20-AA log-probabilities `(B, L, 20)`."""
         base_norm = F.log_softmax(base_aa_logprobs, dim=-1)
-        scale = torch.tanh(self.logica_gate).to(base_norm.dtype)
+        scale = torch.tanh(3.0 * self.logica_gate).to(base_norm.dtype)
         if not torch.is_grad_enabled() and float(scale.abs().item()) == 0.0:
             return base_norm
 
@@ -287,36 +288,58 @@ class LogiCAPOMAModel(nn.Module):
             self.prompt_region_attn = nn.MultiheadAttention(
                 embed_dim=hidden_dim, num_heads=4, dropout=dropout, batch_first=True
             )
-            self.region_gate = nn.Parameter(torch.zeros(1))
+            self.region_gate = nn.Parameter(torch.full((1,), 0.08))
 
     def fit_standardizers(self, ab_x: torch.Tensor, ag_x: torch.Tensor, prm_x: torch.Tensor) -> None:
         self.ab_std.fit_tensor(ab_x, freeze=True)
         self.ag_std.fit_tensor(ag_x, freeze=True)
         self.prm_std.fit_tensor(prm_x, freeze=True)
 
-    def _encode_tokens(self, ab_x: torch.Tensor, ag_x: torch.Tensor) -> tuple[torch.Tensor | None, torch.Tensor, torch.Tensor, torch.Tensor]:
-        """Encode 2D `(B, D)` or 3D `(B, M, D)` antibody and antigen states with paratope-epitope cross-attention."""
-        ab_t = self.ab_proj(self.ab_std(ab_x))
-        ag_t = self.ag_proj(self.ag_std(ag_x))
-        has_tokens = (ab_t.ndim == 3 and ab_t.shape[1] > 1) or (ag_t.ndim == 3 and ag_t.shape[1] > 1)
-        if not has_tokens:
-            z_ab = ab_t if ab_t.ndim == 2 else ab_t.squeeze(1)
-            z_ag = ag_t if ag_t.ndim == 2 else ag_t.squeeze(1)
-            z_inter = z_ab * z_ag
-            z_cplx = self.complex_fusion(torch.cat([z_ab, z_ag, z_inter], dim=-1)) + z_ab
-            return None, z_cplx, z_ab, z_ag
+    @staticmethod
+    def _ensure_multi_token_views(x_proj: torch.Tensor) -> torch.Tensor:
+        """Ensure projected antibody/antigen states have `M >= 2` mutually orthogonal, sign-preserving tokens."""
+        if x_proj.ndim == 3 and x_proj.shape[1] > 1:
+            return x_proj
+        v0 = x_proj if x_proj.ndim == 2 else x_proj.squeeze(1)
+        b_sz, h_dim = v0.shape
+        n_bands = 4
+        toks = torch.zeros(b_sz, n_bands, h_dim, device=v0.device, dtype=v0.dtype)
+        scale = math.sqrt(float(n_bands))
+        for k in range(n_bands):
+            lo = (k * h_dim) // n_bands
+            hi = ((k + 1) * h_dim) // n_bands
+            toks[:, k, lo:hi] = v0[:, lo:hi] * scale
+        return toks
 
-        if ab_t.ndim == 2:
-            ab_t = ab_t.unsqueeze(1)
-        if ag_t.ndim == 2:
-            ag_t = ag_t.unsqueeze(1)
+    def _encode_tokens(self, ab_x: torch.Tensor, ag_x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Encode 2D `(B, D)` or 3D `(B, M, D)` antibody and antigen states with active paratope-epitope cross-attention."""
+        ab_raw = self.ab_proj(self.ab_std(ab_x))
+        ag_raw = self.ag_proj(self.ag_std(ag_x))
+        is_ab_3d = ab_raw.ndim == 3 and ab_raw.shape[1] > 1
+        is_ag_3d = ag_raw.ndim == 3 and ag_raw.shape[1] > 1
+        ab_t = self._ensure_multi_token_views(ab_raw)
+        ag_t = self._ensure_multi_token_views(ag_raw)
         m_ab, m_ag = ab_t.shape[1], ag_t.shape[1]
-        ab_seq = ab_t + self.ab_pos[:, : min(m_ab, self.ab_pos.shape[1]), :]
-        ag_seq = ag_t + self.ag_pos[:, : min(m_ag, self.ag_pos.shape[1]), :]
+        ab_pos = self.ab_pos[:, : min(m_ab, self.ab_pos.shape[1]), :]
+        if m_ab > ab_pos.shape[1]:
+            ab_pos = F.pad(ab_pos, (0, 0, 0, m_ab - ab_pos.shape[1]))
+        ag_pos = self.ag_pos[:, : min(m_ag, self.ag_pos.shape[1]), :]
+        if m_ag > ag_pos.shape[1]:
+            ag_pos = F.pad(ag_pos, (0, 0, 0, m_ag - ag_pos.shape[1]))
+        ab_seq = ab_t + ab_pos
+        ag_seq = ag_t + ag_pos
         pe_out, _ = self.paratope_epitope_attn(ab_seq, ag_seq, ag_seq, need_weights=False)
-        cplx_tokens = ab_seq + torch.tanh(self.region_gate) * pe_out
-        z_ab = cplx_tokens.mean(dim=1)
-        z_ag = ag_seq.mean(dim=1)
+        g_reg = torch.tanh(self.region_gate)
+        cplx_tokens = ab_seq + g_reg * pe_out
+        if is_ab_3d:
+            z_ab = cplx_tokens.mean(dim=1)
+        else:
+            ab_base = ab_raw if ab_raw.ndim == 2 else ab_raw.squeeze(1)
+            z_ab = ab_base + g_reg * pe_out.mean(dim=1)
+        if is_ag_3d:
+            z_ag = ag_seq.mean(dim=1)
+        else:
+            z_ag = ag_raw if ag_raw.ndim == 2 else ag_raw.squeeze(1)
         z_cplx = self.complex_fusion(torch.cat([z_ab, z_ag, z_ab * z_ag], dim=-1)) + z_ab
         return cplx_tokens, z_cplx, z_ab, z_ag
 

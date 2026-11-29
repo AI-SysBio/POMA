@@ -16,6 +16,8 @@ FiLM + Cross-Attention multimodal readout, and probabilistic output-space heads
 
 from __future__ import annotations
 
+import math
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -115,7 +117,7 @@ class CrossModalProjector(nn.Module):
             torch.manual_seed(202603)
             self.token_pos = nn.Parameter(torch.randn(1, max_tokens, llm_dim) * 0.02)
             self.prompt_q_proj = nn.Linear(llm_dim, num_latents * llm_dim)
-            self.prompt_q_gate = nn.Parameter(torch.zeros(1))
+            self.prompt_q_gate = nn.Parameter(torch.full((1,), 0.25))
         self.attn = nn.MultiheadAttention(
             embed_dim=llm_dim, num_heads=num_heads, dropout=dropout, batch_first=True
         )
@@ -128,6 +130,34 @@ class CrossModalProjector(nn.Module):
             nn.Linear(llm_dim * 2, llm_dim),
         )
 
+    def build_kv_tokens(self, bio_states: torch.Tensor) -> torch.Tensor:
+        """Project 2D `(B, D)` or 3D `(B, M, D)` bio states into `(B, M>=2, llm_dim)` KV tokens.
+
+        For single-vector 2D embeddings, partitions `v0` into 4 mutually orthogonal, sign-preserving
+        feature-band tokens `T_0..T_3` (`0.5 * sum_k T_k == v0`, `||T_k||_2 ≈ ||v0||_2`) + learned
+        positional embeddings so multi-head cross-attention softmax never collapses to length-1
+        and never loses sign information.
+        """
+        is_multi_token = bio_states.ndim == 3 and bio_states.shape[1] > 1
+        if not is_multi_token:
+            b2d = bio_states if bio_states.ndim == 2 else bio_states.squeeze(1)
+            v0 = self.kv_proj(b2d)  # (B, H)
+            b_sz, h_dim = v0.shape
+            n_bands = 4
+            kv = torch.zeros(b_sz, n_bands, h_dim, device=v0.device, dtype=v0.dtype)
+            scale = math.sqrt(float(n_bands))
+            for k in range(n_bands):
+                lo = (k * h_dim) // n_bands
+                hi = ((k + 1) * h_dim) // n_bands
+                kv[:, k, lo:hi] = v0[:, lo:hi] * scale
+        else:
+            kv = self.kv_proj(bio_states)  # (B, M, H)
+        m_len = kv.shape[1]
+        pos = self.token_pos[:, : min(m_len, self.token_pos.shape[1]), :]
+        if m_len > pos.shape[1]:
+            pos = F.pad(pos, (0, 0, 0, m_len - pos.shape[1]))
+        return kv + pos
+
     def forward(
         self,
         bio_states: torch.Tensor,
@@ -135,20 +165,17 @@ class CrossModalProjector(nn.Module):
         prompt_query: torch.Tensor | None = None,
     ) -> torch.Tensor:
         is_multi_token = bio_states.ndim == 3 and bio_states.shape[1] > 1
-        if bio_states.ndim == 2:
-            bio_states = bio_states.unsqueeze(1)
-        bsz, m_len, _ = bio_states.shape
-        kv = self.kv_proj(bio_states)
-        if is_multi_token:
-            pos = self.token_pos[:, : min(m_len, self.token_pos.shape[1]), :]
-            if m_len > pos.shape[1]:
-                pos = F.pad(pos, (0, 0, 0, m_len - pos.shape[1]))
-            kv = kv + pos
+        bsz = bio_states.shape[0]
+        kv = self.build_kv_tokens(bio_states)
         q = self.latents.expand(bsz, -1, -1)
-        if prompt_query is not None and is_multi_token:
+        if prompt_query is not None:
             pq = prompt_query if prompt_query.ndim == 2 else prompt_query.mean(dim=1)
             q = q + torch.tanh(self.prompt_q_gate) * self.prompt_q_proj(pq).view(bsz, self.num_latents, self.llm_dim)
-        key_padding_mask = ~bio_mask.bool() if bio_mask is not None else None
+        key_padding_mask = (
+            ~bio_mask.bool()
+            if (bio_mask is not None and is_multi_token and bio_mask.shape[1] == kv.shape[1])
+            else None
+        )
         attn_out, _ = self.attn(q, kv, kv, key_padding_mask=key_padding_mask, need_weights=False)
         x = self.norm1(q + attn_out)
         return x + self.ffn(x)
@@ -254,6 +281,10 @@ class CrossAssayContextualizer(nn.Module):
             nn.GELU(),
             nn.Linear(hidden_dim, hidden_dim),
         )
+        # Zero-init final projection of observed-value injector so Step-0 readouts are invariant to obs_values
+        # while cross-assay self-attention receives full non-zero Step-1 gradients!
+        nn.init.zeros_(self.obs_val_proj[-1].weight)
+        nn.init.zeros_(self.obs_val_proj[-1].bias)
         self.attn = nn.MultiheadAttention(
             embed_dim=hidden_dim, num_heads=num_heads, dropout=dropout, batch_first=True
         )
@@ -265,7 +296,7 @@ class CrossAssayContextualizer(nn.Module):
             nn.Dropout(dropout),
             nn.Linear(hidden_dim * 2, hidden_dim),
         )
-        self.gate = nn.Parameter(torch.zeros(1))
+        self.gate = nn.Parameter(torch.full((1,), 0.25))
 
     def forward(
         self,
@@ -582,15 +613,14 @@ class POMAModel(nn.Module):
             b_flat = b_tok.unsqueeze(1).expand(-1, k_dim, -1, -1).reshape(bsz * k_dim, b_tok.shape[1], ctx.hidden_dim)
 
             fused = ctx.fusion(torch.cat([readout, p_flat, b_flat], dim=1))[:, 0, :]
-            if b_clean.ndim == 3 and b_clean.shape[1] > 1:
-                m_len = b_clean.shape[1]
-                pos = ctx.bio_projector.token_pos[:, : min(m_len, ctx.bio_projector.token_pos.shape[1]), :]
-                if m_len > pos.shape[1]:
-                    pos = F.pad(pos, (0, 0, 0, m_len - pos.shape[1]))
-                kv_m = ctx.bio_projector.kv_proj(b_clean) + pos
-                q_m = p_grid
-                attn_m, _ = ctx.bio_projector.attn(q_m, kv_m, kv_m, need_weights=False)
-                fused = fused + torch.tanh(ctx.bio_projector.prompt_q_gate) * attn_m.reshape(bsz * k_dim, ctx.hidden_dim)
+            kv_m = ctx.bio_projector.build_kv_tokens(b_clean)  # (B, M>=2, D)
+            q_m = (
+                ctx.bio_projector.prompt_q_proj(p_grid)
+                .view(bsz, k_dim, ctx.bio_projector.num_latents, ctx.hidden_dim)
+                .mean(dim=2)
+            )
+            attn_m, _ = ctx.bio_projector.attn(q_m, kv_m, kv_m, need_weights=False)
+            fused = fused + torch.tanh(ctx.bio_projector.prompt_q_gate) * attn_m.reshape(bsz * k_dim, ctx.hidden_dim)
             modulated = (1.0 + torch.tanh(ctx.film_gamma(p_pool))) * b_skip_vec + ctx.film_beta(p_pool)
             h_grid = ctx.out_norm(fused + modulated).view(bsz, k_dim, ctx.hidden_dim)
 
