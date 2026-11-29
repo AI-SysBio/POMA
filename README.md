@@ -2,10 +2,8 @@
 
 [![PyPI](https://img.shields.io/pypi/v/poma-bio.svg)](https://pypi.org/project/poma-bio/)
 [![Manuscript](https://img.shields.io/badge/Manuscript-PDF-red.svg)](https://github.com/AI-SysBio/POMA/blob/main/manuscript/POMA_manuscript.pdf)
-[![Lean 4](https://img.shields.io/badge/Lean%204-130%2F130%20theorems%20%C2%B7%200%20sorries-blueviolet.svg)](https://github.com/AI-SysBio/POMA/blob/main/lean/README.md)
 [![Companion: LogiCA](https://img.shields.io/badge/LogiCA-AI--SysBio%2FLogiCA-purple.svg)](https://github.com/AI-SysBio/LogiCA)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://github.com/AI-SysBio/POMA/blob/main/pyproject.toml)
-[![PyTorch 2.1+](https://img.shields.io/badge/PyTorch-2.1%2B-ee4c2c.svg)](https://pytorch.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/AI-SysBio/POMA/blob/main/LICENSE)
 
 <p align="center">
@@ -57,18 +55,21 @@ POMA/
 
 ## Installation
 
-Python 3.10 or later is recommended. Install directly from PyPI:
+Python 3.10 or later is recommended. Install directly from [PyPI](https://pypi.org/project/poma-bio/):
 
 ```bash
 # Core library (`import poma`)
 pip install poma-bio
 
-# With chemistry (RDKit + SELFIES), single-cell (anndata), antibody (AbLang2), or all extras
-pip install "poma-bio[chem]"
-pip install "poma-bio[all]"
+# Optional domain extras
+pip install "poma-bio[chem]"        # RDKit, SELFIES, Parquet/Excel
+pip install "poma-bio[singlecell]"  # AnnData for single-cell multi-omics
+pip install "poma-bio[antibody]"    # AbLang2, KaggleHub
+pip install "poma-bio[logica]"      # AI-SysBio/LogiCA bridge
+pip install "poma-bio[all]"         # All optional extras + pytest
 ```
 
-Or install from source in editable mode:
+Or install from source in editable mode (recommended for running the reproduction suite in `example/`):
 
 ```bash
 git clone https://github.com/AI-SysBio/POMA.git
