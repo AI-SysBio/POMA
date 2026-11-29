@@ -199,6 +199,13 @@ gen_out = generator.sample_exact_local_mh(init_seq="ACDEFGH", editable_positions
 
 ---
 
+## Related Repositories
+
+- **[AI-SysBio/LogiCA](https://github.com/AI-SysBio/LogiCA)**: Discrete native-logit contrastive alignment toolbox for biological language models. **POMA** generalizes LogiCA's output-space likelihood-ratio principle from discrete token vocabularies to native continuous measurement densities, and couples directly with any `LogiCA` backbone via [`LogiCAPOMABridge`](src/poma/logica_bridge.py) (`pip install "poma-bio[logica]"`).
+- **[AI-SysBio/AbRank](https://github.com/AI-SysBio/AbRank)**: Zero-leakage 3-state antibody–antigen and nanobody affinity ranking benchmark ([Kaggle](https://www.kaggle.com/datasets/aurlienplissier/abrank)), used to evaluate unified discrete–continuous `LogiCA-POMA` scoring jointly across unseen-antigen affinity and clinical developability.
+
+---
+
 ## Citation
 
 ```bibtex
