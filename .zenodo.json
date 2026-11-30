@@ -1,0 +1,37 @@
+{
+  "title": "Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Masked language modeling (MLM) has transformed biological sequence modeling by learning conditional token distributions. However, continuous biological measurements are often modeled through pointwise regression or numerical tokenization, limiting structured probabilistic inference. We introduce Probabilistic Output-Space Multimodal Alignment (POMA), a framework that unifies categorical MLM and mean squared error as special cases of a generalized masked likelihood objective over native observation spaces. By retaining predictive distributions, POMA connects heterogeneous pretrained foundation models through unit-invariant, reference-centered likelihood ratios. The statistical structure of these distributions naturally enables correlation-aware scoring, analytical conditioning, and Bayesian evidence propagation across biological candidates, supporting concurrent prediction, experimental acquisition, and property-conditioned generation. Extensive evaluations across molecules, spectroscopy, protein engineering, antibody design, single-cell multi-omics, and regulatory genomics demonstrate the versatility of this framework. POMA thus establishes native predictive distributions as a reusable interface for multimodal probabilistic reasoning and uncertainty-aware biological discovery.",
+  "creators": [
+    {
+      "name": "Pelissier, Aurelien"
+    }
+  ],
+  "keywords": [
+    "biological foundation models",
+    "multimodal alignment",
+    "probabilistic modeling",
+    "masked language modeling",
+    "uncertainty quantification",
+    "Bayesian experimental design",
+    "spectroscopy",
+    "protein engineering",
+    "antibody design",
+    "single-cell multi-omics"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/AI-SysBio/POMA",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://pypi.org/project/poma-bio/",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}
