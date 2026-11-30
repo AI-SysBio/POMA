@@ -1,5 +1,6 @@
 # POMA: Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24672768.svg)](https://doi.org/10.5281/zenodo.24672768)
 [![PyPI](https://img.shields.io/badge/PyPI-poma--bio%20v1.0.0-3775A9.svg)](https://pypi.org/project/poma-bio/)
 [![Manuscript](https://img.shields.io/badge/Manuscript-PDF-red.svg)](https://github.com/AI-SysBio/POMA/blob/main/manuscript/POMA_manuscript.pdf)
 [![Companion: LogiCA](https://img.shields.io/badge/LogiCA-AI--SysBio%2FLogiCA-purple.svg)](https://github.com/AI-SysBio/LogiCA)
@@ -205,11 +206,12 @@ gen_out = generator.sample_exact_local_mh(init_seq="ACDEFGH", editable_positions
 ## Citation
 
 ```bibtex
-@article{pelissier2026poma,
-  title   = {Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models},
-  author  = {Pelissier, Aurelien},
-  journal = {Preprint},
-  year    = {2026},
-  url     = {https://github.com/AI-SysBio/POMA}
+@misc{pelissier2026poma,
+  title     = {Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models},
+  author    = {Pelissier, Aurelien},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24672768},
+  url       = {https://doi.org/10.5281/zenodo.24672768}
 }
 ```
