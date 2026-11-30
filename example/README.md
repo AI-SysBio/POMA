@@ -2,6 +2,8 @@
 
 This folder contains both a lightweight library quickstart ([`quickstart.py`](quickstart.py)) and the complete set of scripts reproducing every main-text and supplementary experiment in [`manuscript/POMA_manuscript.pdf`](../manuscript/POMA_manuscript.pdf).
 
+> **All-in-One Dataset & Code Archive:** All benchmark datasets (molecules, proteins, antibodies, spectroscopy, single-cell multi-omics, and Bashour 2024 repertoires) alongside these scripts and verified results are archived together on Zenodo at **[`10.5281/zenodo.24673082`](https://doi.org/10.5281/zenodo.24673082)**.
+
 ## Quickstart
 
 ```bash

@@ -192,6 +192,7 @@ gen_out = generator.sample_exact_local_mh(init_seq="ACDEFGH", editable_positions
 ## Manuscript Reproduction (`example/`) & Formal Verification (`lean/`)
 
 - **Reproducing Manuscript Results:** See [`example/README.md`](example/README.md) for the complete index of all scripts reproducing every main-text benchmark and supplementary validation experiment (**E1–E15**), including calibration-matched `scGPT` adaptation, 500-unique-molecule `MassSpecGym` retrieval, context-matched `ChemBERTa-77M` $\leftrightarrow$ `DreaMS-117M` alignment, representation leakage audits, mask-matched neural vs. analytical Schur conditioning, and unified single-checkpoint evaluation.
+- **Companion Zenodo Archive (Code, Scripts & All Benchmark Datasets):** All benchmark datasets, scripts, Lean proofs, and verified result tables are archived in one place on Zenodo ([`10.5281/zenodo.24673082`](https://doi.org/10.5281/zenodo.24673082)).
 - **Lean 4 Formalization:** Complete machine-checked proofs of the manuscript's theoretical statements and reusable Mathlib extensions are provided in [`lean/`](lean/README.md).
 
 ---
