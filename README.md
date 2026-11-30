@@ -71,10 +71,10 @@ POMA/
 │   ├── README.md                        # Complete mapping from manuscript tables/experiments to scripts
 │   └── 01_download_datasets.py .. 53_run_e15_unified_checkpoint.py
 ├── manuscript/                          # Latest compiled manuscript PDF, standalone LaTeX source & figures
-│   ├── POMA_manuscript.pdf              # Full compiled manuscript + supplementary (106 pages)
+│   ├── POMA_manuscript.pdf              # Full compiled manuscript + supplementary (107 pages)
 │   ├── main.tex                         # Standalone LaTeX source
 │   ├── iclr2027_conference.sty          # Style file for standalone compilation
-│   └── figures/                         # POMA_Figure1.pdf, POMA_Figure2.pdf, POMA_FigureS1.pdf
+│   └── figures/                         # Graphical abstract PNG, POMA_Figure2.pdf, POMA_FigureS1.pdf
 ├── lean/                                # Lean 4 formalization of the manuscript theorems (see `lean/README.md`)
 ├── figures/                             # Top-level rendered figures (POMA_Figure1.png, POMA_Figure2.png, POMA_FigureS1.png)
 ├── results/                             # Aggregated benchmark JSONs, data audits & summary tables
