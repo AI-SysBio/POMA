@@ -1,24 +1,31 @@
 cff-version: 1.2.0
-message: "If you use POMA in your research, please cite our Zenodo preprint."
+message: "If you use POMA in your research, please cite our arXiv preprint."
 title: "Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models"
 type: software
 version: "1.0.0"
 date-released: "2026-11-30"
-doi: "10.5281/zenodo.24672768"
+doi: "10.5281/zenodo.24673082"
 authors:
-  - family-names: "Pelissier"
-    given-names: "Aurelien"
+  - family-names: "Pélissier"
+    given-names: "Aurélien"
+    orcid: "https://orcid.org/0000-0001-6638-5829"
 repository-code: "https://github.com/AI-SysBio/POMA"
-url: "https://doi.org/10.5281/zenodo.24672768"
+url: "https://arxiv.org/abs/2611.40569"
 license: MIT
 preferred-citation:
   type: article
   title: "Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models"
   authors:
-    - family-names: "Pelissier"
-      given-names: "Aurelien"
+    - family-names: "Pélissier"
+      given-names: "Aurélien"
+      orcid: "https://orcid.org/0000-0001-6638-5829"
   year: 2026
+  month: 11
   publisher:
-    name: "Zenodo"
-  doi: "10.5281/zenodo.24672768"
-  url: "https://doi.org/10.5281/zenodo.24672768"
+    name: "arXiv"
+  doi: "10.48550/arXiv.2611.40569"
+  url: "https://arxiv.org/abs/2611.40569"
+  identifiers:
+    - type: other
+      value: "arXiv:2611.40569"
+      description: "arXiv preprint"
